@@ -168,21 +168,21 @@ async def set_mail(uid: int, mail: str):
 
 
 @argmethod.wrap
-async def set_cheat(uid: int, status: bool):
-  """Set the user as Cheater or remove its Cheater tag"""
+async def set_ban(uid: int, status: bool):
+  """Ban or unban a user."""
   coll = db.coll('user')
   doc = await coll.find_one_and_update(filter={'_id': uid},
-                                       update={'$set': {"cheater": status}},
+                                       update={'$set': {'banned': status}},
                                        return_document=ReturnDocument.AFTER)
   return doc
 
 
 @argmethod.wrap
-async def set_commemorate(uid: int, status: bool):
-  """Set or remove the user as a memorial account"""
+async def set_titles(uid: int, titles: list):
+  """Replace the custom titles shown on a user's profile."""
   coll = db.coll('user')
   doc = await coll.find_one_and_update(filter={'_id': uid},
-                                       update={'$set': {"commemorate": status}},
+                                       update={'$set': {'titles': titles}},
                                        return_document=ReturnDocument.AFTER)
   return doc
 

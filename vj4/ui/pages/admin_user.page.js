@@ -55,6 +55,47 @@ const page = new NamedPage('admin_user', () => {
   }
 
   $('[name="set_badge"]').click(ev => handleClickSetBadge(ev));
+
+  const setTitlesSelector = UserSelectAutoComplete.getOrConstruct($('.dialog__body--set-titles [name="user"]'));
+  const setTitlesDialog = new ActionDialog({
+    $body: $('.dialog__body--set-titles > div'),
+    onDispatch(action) {
+      if (action === 'ok') {
+        if (setTitlesSelector.value() === null) {
+          setTitlesSelector.focus();
+          return false;
+        }
+      }
+      return true;
+    },
+  });
+
+  async function handleClickSetTitles(ev) {
+    const row = $(ev.currentTarget).closest('tr');
+    const uid = row.attr('data-uid');
+    const titles = row.attr('data-titles') || '';
+    setTitlesDialog.$dom.find('[name="titles"]').val(titles);
+    setTitlesSelector.$dom.val(uid);
+    setTitlesSelector._value = { "_id": uid };
+    const action = await setTitlesDialog.open();
+    if (action !== 'ok') {
+      return;
+    }
+    const nuid = setTitlesSelector.value()['_id'];
+    const ntitles = setTitlesDialog.$dom.find('[name="titles"]').val();
+    try {
+      await request.post('', {
+        operation: 'set_titles',
+        uid: nuid,
+        titles: ntitles,
+      });
+      window.location.reload();
+    } catch (error) {
+      Notification.error(error.message);
+    }
+  }
+
+  $('[name="set_titles"]').click(ev => handleClickSetTitles(ev));
 });
 
 export default page;

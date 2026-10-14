@@ -12,12 +12,12 @@
             </div>
             <div class="media__body profile-header__main">
               <h1>
-                <span class="{% if udoc['cheater'] %} cheater {% endif %}">
+                <span class="{% if udoc.get('banned') %} banned {% endif %}">
                   {{ udoc['uname'] }}
                 </span>
                 <small>({{ _('UID') }}: {{ udoc['_id'] }})</small>
-                {% if udoc['cheater'] %}
-                  <small><a class="user-profile-badge v-center cheater_bg">{{ _('Cheater') }}</a></small>
+                {% if udoc.get('banned') %}
+                  <small><a class="user-profile-badge v-center banned_bg">{{ _('Banned') }}</a></small>
                 {% endif %}
               </h1>
               <p>
@@ -40,20 +40,15 @@
                   <span class="icon icon-comment--multiple"></span>
                 </a>
               {% endif %}
-              {% if handler.has_priv(vj4.model.builtin.PRIV_USER_SET_CHEAT) %}
-                <a class="profile-header__contact-item" href="{{ reverse_url('user_set_cheat', uid=udoc['_id']) }}" data-tooltip="{{ _('Set user as Cheater') }}">
+              {% if handler.has_priv(vj4.model.builtin.PRIV_USER_SET_BAN) %}
+                <a class="profile-header__contact-item" href="{{ reverse_url('user_set_ban', uid=udoc['_id']) }}" data-tooltip="{{ _('Ban or unban this user') }}">
                   <span class="icon icon-block"></span>
                 </a>
               {% endif %}
-              {% if handler.has_priv(vj4.model.builtin.PRIV_USER_SET_MEMORIAL_ACCOUNT) %}
-                <a class="profile-header__contact-item" href="{{ reverse_url('user_set_memorial_account', uid=udoc['_id']) }}" data-tooltip="{{ _('Set user as a memorial account') }}">
-                  <span class="icon icon-schedule"></span>
-                </a>
-              {% endif %}
               {% if udoc['mail'] %}
-                <span class="profile-header__contact-item" data-tooltip="{{ udoc['mail'] }}">
+                <a class="profile-header__contact-item" name="profile_contact_copy" data-content="{{ udoc['mail']|base64_encode }}" data-tooltip="{{ _('Copy Email') }}">
                   <span class="icon icon-mail"></span>
-                </span>
+                </a>
               {% endif %}
               {% if udoc['tags'] %}
                 {% for tag in udoc['tags'] %}
@@ -71,13 +66,15 @@
   {% if is_self_profile %}
     {{ home.render_sidebar() }}
   {% endif %}
-  {% if udoc['commemorate'] %}
+  {% if udoc.get('titles') %}
   <div class="section side">
     <div class="section__header">
-      <h1 class="section__title">{{ _("AFOed") }}</h1>
+      <h1 class="section__title">{{ _('User Titles') }}</h1>
     </div>
     <div class="section__body typo">
-      {{ _("Please allow us to bid a final farewell here to commemorate the memories and footprints left in NetEssX") }}
+      {% for title in udoc['titles'] %}
+        <p>{{ title }}</p>
+      {% endfor %}
     </div>
   </div>
   {% endif %}

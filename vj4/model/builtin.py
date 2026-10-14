@@ -11,8 +11,8 @@ PRIV_SET_PRIV = 1 << 0
 PRIV_USER_PROFILE = 1 << 2
 PRIV_REGISTER_USER = 1 << 3
 PRIV_VIEW_USER_SECRET = 1 << 14
-PRIV_USER_SET_CHEAT = 1 << 20
-PRIV_USER_SET_MEMORIAL_ACCOUNT = 1 << 22
+PRIV_USER_SET_BAN = 1 << 20
+PRIV_USER_SET_TITLES = 1 << 22
 PRIV_ADMIN = 1 << 21
 PRIV_ALL = -1
 
@@ -25,8 +25,8 @@ PRIVS = [
     Privilege("priv_user_profile", PRIV_USER_PROFILE, "Use Profile"),
     Privilege("priv_register_user", PRIV_REGISTER_USER, "Register User"),
     Privilege("priv_view_user_secret", PRIV_VIEW_USER_SECRET, "View User Secret"),
-    Privilege("priv_user_set_cheat", PRIV_USER_SET_CHEAT, "Cheater Manager"),
-    Privilege("priv_user_set_memorial_account", PRIV_USER_SET_MEMORIAL_ACCOUNT, "Memorial Account Manager"),
+    Privilege("priv_user_set_ban", PRIV_USER_SET_BAN, "Ban Manager"),
+    Privilege("priv_user_set_titles", PRIV_USER_SET_TITLES, "Title Manager"),
     Privilege("priv_admin", PRIV_ADMIN, "Use Admin Dashboard"),
 ]
 

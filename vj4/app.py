@@ -28,8 +28,6 @@ options.define('saved_session_expire_seconds', default=2592000,
                help='Expire time for saved session, in seconds.')
 options.define('cookie_domain', default='', help='Cookie domain.')
 options.define('cookie_secure', default=False, help='Enable secure cookie flag.')
-options.define('lostpass_token_expire_seconds', default=3600,
-               help='Expire time for lostpass token, in seconds.')
 options.define('url_prefix', default='https://accounts.netessx.com', help='URL prefix.')
 options.define('cdn_prefix', default='/', help='CDN prefix.')
 

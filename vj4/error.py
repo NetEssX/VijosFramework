@@ -32,6 +32,25 @@ class UserFacingError(Error):
     return 'An error has occurred.'
 
 
+class NeedRedirect(UserFacingError):
+  """Raised from a request hook (e.g. `HandlerBase.prepare`) to send a redirect
+  instead of running the view. In a WebSocket context the connection is closed
+  with this error, since a socket cannot be redirected.
+  """
+
+  def __init__(self, url):
+    super(NeedRedirect, self).__init__(url)
+    self.url = url
+
+  @property
+  def http_status(self):
+    return 302
+
+  @property
+  def message(self):
+    return 'Redirecting to {0}.'
+
+
 class BadRequestError(UserFacingError):
   @property
   def http_status(self):

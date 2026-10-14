@@ -735,3 +735,19 @@ Join Our Open-Source Journey: 加入我們的開源之旅
 Whether you are an experienced developer or just starting out, we welcome you. Learn new technologies, contribute to exciting projects, and connect with like-minded people.: 無論你是經驗豐富的開發者還是剛入門，我們都歡迎你。學習新技術，參與有趣的專案，結交志同道合的朋友。
 Create Your Account: 建立帳號
 Visit our main site: 访问我们的主站
+
+# User management
+'User Titles': 使用者稱號
+'Edit User Titles': 編輯稱號
+'Set User Titles': 設定稱號
+'User titles, one per line': 使用者稱號，一行一個
+Banned: 已封禁
+Ban or unban this user: 封禁或解封該使用者
+Account and Sign-in: 帳號與登入
+'Copy Email': '複製郵箱'
+'"{data}" copied to clipboard!': '已複製 "{data}" 到剪貼簿'
+'Copy "{data}" failed :(': '複製 "{data}" 失敗 :('
+
+# Ban notice
+'Account Banned': '帳號已被封禁'
+'Your account has been banned. You cannot use this site while the ban is in effect.': '你的帳號已被封禁，封禁期間無法使用本站任何功能。'

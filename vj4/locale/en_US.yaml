@@ -97,3 +97,19 @@ oauth_test: OAuth 2.0 Test
 oauth_test_callback: OAuth Callback
 
 home_main: Home
+
+# User management
+'User Titles': User Titles
+'Edit User Titles': Edit User Titles
+'Set User Titles': Set User Titles
+'User titles, one per line': User titles, one per line
+Banned: Banned
+Ban or unban this user: Ban or unban this user
+Account and Sign-in: Account and Sign-in
+'Copy Email': 'Copy Email'
+'"{data}" copied to clipboard!': '"{data}" copied to clipboard!'
+'Copy "{data}" failed :(': 'Copy "{data}" failed :('
+
+# Ban notice
+'Account Banned': 'Account Banned'
+'Your account has been banned. You cannot use this site while the ban is in effect.': 'Your account has been banned. You cannot use this site while the ban is in effect.'

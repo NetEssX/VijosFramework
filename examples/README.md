@@ -64,6 +64,28 @@ examples/example_site/              # 这个包本身就是插件
 └── static/example.js               # 应用静态脚本（JSON API / WebSocket / POST 演示）
 ```
 
+## 配置（.env）
+
+示例站从环境变量读配置，并支持 `.env` 文件：
+
+```bash
+cp examples/example_site/.env.example examples/example_site/.env
+# 编辑 .env 后启动
+cd examples && python -m example_site
+```
+
+优先级（高到低）：**真实环境变量** > `.env`（先找 `example_site/.env`，再找仓库根的 `.env`）> 代码里的默认值。
+
+可用键：`VJ_SITE_NAME`、`VJ_URL_PREFIX`、`VJ_PORT`、`VJ_LOGO_URL`、
+`VJ_DB_HOST` / `VJ_DB_PORT` / `VJ_DB_NAME`、`VJ_USE_DB`、`VJ_MQ_HOST`、`VJ_USE_MQ`、
+`VJ_OAUTH_CLIENT_ID` / `VJ_OAUTH_CLIENT_SECRET` / `VJ_OAUTH_AUTH_BASE`。
+
+解析器是入口文件里自带的极简实现（**不引入第三方依赖**）：支持 `KEY=VALUE`、`#` 注释、
+可选的 `export ` 前缀与包裹引号，并且**不覆盖**已经存在的环境变量 —— 所以
+`VJ_OAUTH_CLIENT_ID=xxx python -m example_site` 这类临时覆盖总是生效。
+
+`.env` 已在 `.gitignore` 里；`.env.example` 会入库。
+
 ## 关键点
 
 - **插件即模块**：`create_app(plugins=[example_site, messages])`。导入模块本身就是

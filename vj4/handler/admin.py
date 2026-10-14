@@ -36,6 +36,16 @@ class AdminUserHandler(base.OperationHandler):
     await user.set_tags(uid, badge.split())
     self.json_or_redirect(self.url)
 
+  @base.require_priv(builtin.PRIV_USER_SET_TITLES)
+  @base.require_csrf_token
+  @base.sanitize
+  async def post_set_titles(self, *, uid: int, titles: str=''):
+    """Replace a user's titles. One per line; commas also work."""
+    parsed = [title.strip() for title in titles.replace(',', '\n').splitlines()
+              if title.strip()]
+    await user.set_titles(uid, parsed)
+    self.json_or_redirect(self.url)
+
 
 @app.route('/admin/privilege/{uid:-?\d+}', 'admin_privilege')
 class AdminPrivilegeHandler(base.Handler):

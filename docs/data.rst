@@ -65,16 +65,16 @@
    用户：``add`` 、``add_by_oauth`` 、``get_by_uid`` 、``get_by_uname`` 、
    ``get_by_mail`` 、``get_by_oauth_uid`` 、``get_multi`` 、``get_dict`` 、
    ``set_by_uid`` 、``set_password`` 、``change_password`` 、``check_password_by_uid`` 、
-   ``set_mail`` 、``set_priv`` 、``set_superadmin`` 、``set_tags`` 、``set_cheat`` 、
-   ``set_commemorate`` 、``get_prefix_list`` 、``count`` 、``ensure_indexes`` ；
+   ``set_mail`` 、``set_priv`` 、``set_superadmin`` 、``set_tags`` 、``set_ban`` 、
+   ``set_titles`` 、``get_prefix_list`` 、``count`` 、``ensure_indexes`` ；
    投影常量 ``PROJECTION_PUBLIC`` 、``PROJECTION_VIEW`` （排除 salt 与 hash）、
    ``PROJECTION_ALL`` 。
 
 :mod:`vj4.model.token`
    会话与一次性令牌：``add`` 、``get`` 、``update`` 、``delete`` 、
    ``get_session_list_by_uid`` 、``get_most_recent_session_by_uid`` 、``delete_by_uid`` 、
-   ``delete_by_hashed_id`` ；类型常量 ``TYPE_SAVED_SESSION`` 、``TYPE_UNSAVED_SESSION`` 、
-   ``TYPE_LOSTPASS`` 。
+   ``delete_by_hashed_id`` ；类型常量 ``TYPE_SAVED_SESSION`` 与
+   ``TYPE_UNSAVED_SESSION`` 。
 
 :mod:`vj4.model.system`
    全局单例文档：``setup`` 、``ensure_db_version`` 、``inc_user_counter`` 、

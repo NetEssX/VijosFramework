@@ -160,10 +160,10 @@
      - 可修改他人权限
    * - ``PRIV_VIEW_USER_SECRET``
      - 可查看他人私密资料
-   * - ``PRIV_USER_SET_CHEAT``
-     - 可标记用户为作弊者
-   * - ``PRIV_USER_SET_MEMORIAL_ACCOUNT``
-     - 可标记纪念账号
+   * - ``PRIV_USER_SET_BAN``
+     - 可封禁或解封用户（``/user/{uid}/set_ban``）
+   * - ``PRIV_USER_SET_TITLES``
+     - 可设置用户称号（``/user/{uid}/set_titles``）
 
 设置权限：
 
@@ -186,9 +186,23 @@
 
    <input type="hidden" name="csrf_token" value="{{ handler.csrf_token }}">
 
-保留的密码功能
---------------
+密码相关
+--------
 
-注册与密码登录已移除，但 ``lostpass`` （找回密码）与 ``user.set_password`` 仍保留，
-用于历史遗留的本地账号。OAuth 用户没有密码，走这套流程相当于给账号新增一个密码，
-是否保留请自行评估。
+注册、密码登录与找回密码（lostpass）全部移除，框架页面不再暴露任何密码入口；
+``user.set_password`` 仅作为遗留工具保留，CLI 仍可调用。
+
+用户管理
+--------
+
+- **封禁用户**：资料页上的操作项 ``/user/{uid}/set_ban``，切换 ``user.banned``；
+  资料页与用户组件会显示「Banned」徽章。需要 ``PRIV_USER_SET_BAN``。
+- **封禁闸门**：封禁是与权限位**并列**的一道检查。``HandlerBase.prepare()`` 在每个
+  请求（含 WebSocket 连接）开始时检查 ``user.banned``，命中即抛
+  ``error.NeedRedirect``：HTTP 请求被 302 到 ``/banned``（独立提示页），WebSocket
+  连接以该错误关闭。``/banned``、``/logout``、``/login`` 三个入口豁免（见
+  ``vj4.handler.base.BANNED_EXEMPT_HANDLERS``），否则被封禁的用户连登出都做不到。
+- **用户称号**：在后台用户管理页 ``/admin/user`` 的「Edit Titles」里设置，对应操作
+  ``set_titles``（POST，带 CSRF，字段 ``titles`` 每行一个，逗号也支持），整体覆盖
+  ``user.titles``。需要 ``PRIV_USER_SET_TITLES``。称号在用户资料页右侧栏**一行一条**
+  显示（纯文本，不用徽章样式，以便容纳较长的称号）。

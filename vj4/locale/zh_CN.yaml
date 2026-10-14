@@ -994,3 +994,16 @@ Join Our Open-Source Journey: 加入我们的开源之旅
 Whether you are an experienced developer or just starting out, we welcome you. Learn new technologies, contribute to exciting projects, and connect with like-minded people.: 无论你是经验丰富的开发者还是刚刚入门，我们都欢迎你。学习新技术，参与有趣的项目，结识志同道合的朋友。
 Create Your Account: 创建账号
 Visit our main site: 访问我们的主站
+
+# User management
+'User Titles': 用户称号
+'Edit User Titles': 编辑称号
+'Set User Titles': 设置称号
+'User titles, one per line': 用户称号，一行一个
+Banned: 已封禁
+Ban or unban this user: 封禁或解封该用户
+Account and Sign-in: 账号与登录
+
+# Ban notice
+'Account Banned': '账号已被封禁'
+'Your account has been banned. You cannot use this site while the ban is in effect.': '你的账号已被封禁，封禁期间无法使用本站任何功能。'

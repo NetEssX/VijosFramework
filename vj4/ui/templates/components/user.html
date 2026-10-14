@@ -9,11 +9,11 @@
 {% if avatar %}
   <img class="small user-profile-avatar v-center" src="{% if udoc['gravatar'] %} {{ udoc['gravatar'] }} {% else %} {{ vj4.util.options.default_avatar }} {% endif %}" width="20" height="20">
 {% endif %}
-  <a class="user-profile-name{% if udoc['cheater'] %} cheater {% endif %}" href="{{ reverse_url('user_detail', uid=udoc['_id']|default(0)) }}">
+  <a class="user-profile-name{% if udoc.get('banned') %} banned {% endif %}" href="{{ reverse_url('user_detail', uid=udoc['_id']|default(0)) }}">
     {{ udoc['uname'] }}
   </a>
-  {% if udoc['cheater'] %}
-    <a class="user-profile-badge v-center cheater_bg">{{ _('Cheater') }}</a>
+  {% if udoc.get('banned') %}
+    <a class="user-profile-badge v-center banned_bg">{{ _('Banned') }}</a>
   {% endif %}
 {% if badge and udoc['tags'] %}
   {% for tag in udoc['tags'] %}

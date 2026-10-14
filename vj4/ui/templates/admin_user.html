@@ -22,6 +22,28 @@
   </div>
 </div>
 
+<div style="display: none" class="dialog__body--set-titles">
+  <div>
+    <div class="row"><div class="columns">
+      <h1>{{ _('Set User Titles') }}</h1>
+    </div></div>
+    <div class="row">
+      <div class="medium-6 columns">
+        <label>
+          {{ _('Username / UID') }}
+          <input name="user" type="text" class="textbox" autocomplete="off" data-autofocus>
+        </label>
+      </div>
+    </div>
+    <div class="row"><div class="columns">
+      <label>
+        {{ _('User titles, one per line') }}
+        <textarea name="titles" class="textbox" rows="6" autocomplete="off"></textarea>
+      </label>
+    </div></div>
+  </div>
+</div>
+
 <div class="section">
   <div class="section__header">
     <h1 class="section__title">{{ _('Users') }}</h1>
@@ -49,7 +71,7 @@
       </thead>
       <tbody>
         {% for udoc in udocs %}
-        <tr data-uid="{{ udoc['_id'] }}" data-badge="{%if udoc['tags'] %}{{ ' '.join(udoc['tags']) }}{% endif %}">
+        <tr data-uid="{{ udoc['_id'] }}" data-badge="{%if udoc['tags'] %}{{ ' '.join(udoc['tags']) }}{% endif %}" data-titles="{% if udoc.get('titles') %}{{ '\n'.join(udoc['titles']) }}{% endif %}">
             <td class="col--checkbox">
               <label class="compact checkbox">
                 <input type="checkbox" data-checkbox-group="user">
@@ -62,7 +84,7 @@
               {{ user.render_inline(udoc) }}
             </td>
             <td class="col--role">
-              <a name="set_badge">{{ _("Edit Tags") }}</a> · <a href="{{ reverse_url('admin_privilege', uid=udoc['_id']) }}">{{ _("Edit Privilege") }}</a>
+              <a name="set_badge">{{ _("Edit Tags") }}</a>{% if handler.has_priv(vj4.model.builtin.PRIV_USER_SET_TITLES) %} · <a name="set_titles">{{ _("Edit User Titles") }}</a>{% endif %} · <a href="{{ reverse_url('admin_privilege', uid=udoc['_id']) }}">{{ _("Edit Privilege") }}</a>
             </td>
         </tr>
         {% endfor %}

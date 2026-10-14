@@ -136,9 +136,6 @@ help=...)`` ），既可以作为 ``create_app(**overrides)`` 传入，也可以
    * - ``cookie_secure``
      - ``False``
      - Cookie 的 Secure 标记
-   * - ``lostpass_token_expire_seconds``
-     - ``3600``
-     - 找回密码令牌有效期
    * - ``use_db``
      - ``True``
      - 是否连接 MongoDB；``False`` 时无会话、无用户、无模型

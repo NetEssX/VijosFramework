@@ -28,6 +28,10 @@ from vj4.util import tools
 
 _logger = logging.getLogger(__name__)
 
+# Route names a banned user may still reach: the ban notice itself, plus the way
+# out (log out, or sign in with another account).
+BANNED_EXEMPT_HANDLERS = ('user_banned', 'user_logout', 'user_login')
+
 
 class HandlerBase(setting.SettingMixin):
   NAME = None
@@ -62,6 +66,10 @@ class HandlerBase(setting.SettingMixin):
     self.datetime_stamp = _datetime_stamp
     if bdoc:
       raise error.BlacklistedError(self.remote_ip)
+    # A ban is checked alongside privileges: while it is in effect the user may
+    # browse nothing at all, and is redirected to the ban notice instead.
+    if self.user.get('banned') and self.NAME not in BANNED_EXEMPT_HANDLERS:
+      raise error.NeedRedirect(self.reverse_url('user_banned'))
 
   def has_priv(self, priv):
     return (priv & self.user['priv']) == priv
@@ -194,6 +202,8 @@ class Handler(web.View, HandlerBase):
       yield from super(Handler, self).__await__()
     except asyncio.CancelledError:
       raise
+    except error.NeedRedirect as e:
+      self.redirect(e.url)
     except error.UserFacingError as e:
       self.response.set_status(e.http_status, None)
       if isinstance(e, error.PermissionError):

@@ -1,0 +1,18 @@
+{% extends "layout/simple.html" %}
+{% block body %}
+<div class="main">
+  <div class="section">
+    <div class="section__header">
+      <h1 class="section__title">{{ _('Account Banned') }}</h1>
+    </div>
+    <div class="section__body typo">
+      <p>{{ _('Your account has been banned. You cannot use this site while the ban is in effect.') }}</p>
+      {% if handler.has_priv(vj4.model.builtin.PRIV_USER_PROFILE) %}
+      <p><a class="rounded primary button" href="{{ reverse_url('user_logout') }}">{{ _('Logout') }}</a></p>
+      {% else %}
+      <p><a class="rounded button" href="{{ reverse_url('user_login') }}">{{ _('Sign In') }}</a></p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -98,6 +98,10 @@ Backups.backupdb
 MobileBackups.trash
 tmbootpicker.efi
 
+# Local environment files (never commit secrets). `.env.example` is tracked.
+.env
+.env.local
+
 # Python packaging and build outputs.
 build/
 dist/
