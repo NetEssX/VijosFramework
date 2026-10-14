@@ -1,17 +1,28 @@
 {% extends "layout/basic.html" %}
 {% block content %}
+<link rel="stylesheet" href="{{ app_static_url('app.css') }}">
 <div class="section">
   <div class="section__header">
     <h1 class="section__title">{{ _('Hello from the example site') }}</h1>
   </div>
   <div class="section__body typo">
-    <p>{{ _('This page is served by the example site on top of the framework.') }}</p>
-    <p>{{ _('Its template lives in the application, not the framework.') }}</p>
+    <p>
+      <span class="example-badge">{{ _('This page is served by the example site on top of the framework.') }}</span>
+    </p>
+    <p>文案来自本站自己的翻译文件 <code>examples/example_site/locale/</code>，通过
+       <code>create_app(locale_dirs=[...])</code> 载入。</p>
+    <p>样式来自本站自己的 Stylus 构建
+       （<code>frontend/</code> → <code>static/app.css</code>，通过
+       <code>app_static_url('app.css')</code> 引用）。</p>
+    <p id="example-app-status">app.css / app.js 尚未构建 —— 在
+       <code>examples/example_site/frontend/</code> 里
+       <code>npm install &amp;&amp; npm run build</code>。</p>
     <p>
       <a href="{{ reverse_url('home_main') }}" class="rounded button">{{ _('Home') }}</a>
       <a href="{{ reverse_url('user_login') }}" class="rounded primary button">{{ _('Sign In') }}</a>
     </p>
   </div>
 </div>
+<script src="{{ app_static_url('app.js') }}"></script>
 <script src="{{ app_static_url('example.js') }}"></script>
 {% endblock %}

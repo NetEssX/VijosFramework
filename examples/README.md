@@ -38,38 +38,40 @@ cd examples && python -m example_site
 | 路径 | 说明 | 覆盖的框架能力 |
 |---|---|---|
 | `/` | 框架首页 | 内置 `handler/home.py`、会话、游客/登录态 |
-| `/hello` | 最简自定义页面 | `create_app(app_modules=...)`、`base.Handler`、应用模板目录 |
+| `/hello` | 最简自定义页面 | `create_app(plugins=[...])`、`base.Handler`、插件模板目录 |
 | `/notes` | 分页列表 | 自定义 model、`db.coll`、`util.pagination.paginate`、`json_or_render`、模板 `paginator` 宏、`datetime_span` |
 | `/notes/new` | 新建（POST） | `OperationHandler`、`require_priv`、`require_csrf_token`、`sanitize`、`event`/`bus` 发布 |
 | `/api/notes` | JSON 接口 | `self.json`、`Accept` 内容协商 |
 | `/demo` | 框架能力演示 | 模板过滤器（`markdown` / `nl2br` / `format_size` / `format_seconds` / `json`）、`smallcache`、i18n、`app_static_url` |
 | `/demo/preview` | 渲染预览（POST） | 普通 Handler 的 `post_argument`、`misc.markdown` |
 | `/demo/ws` | 实时推送 | `connection_route` + `base.Connection` + `event`（进程内）/`bus`（需 RabbitMQ） |
-| `/app-static/example.js` | 应用静态资源 | `create_app(static_dirs=...)` + `app_static_url` |
+| `/app-static/example.js` | 应用静态资源 | 插件 `STATIC_DIR` + `app_static_url` |
+| `/home/messages` | 站内信 | `vj4.plugins.messages` 插件（可单独启停），`plugin_enabled()` 控制模板入口 |
 | `/login`、`/oauth/callback` | OAuth 登录 | 框架内置 OAuth 客户端 |
 
 ## 目录结构
 
 ```
-examples/example_site/
-├── __main__.py                    # create_app(...) + 运行
-├── handlers.py                    # 全部自定义路由
-├── models.py                      # 自定义模型（ensure_indexes 自动建索引）
-├── templates/                     # 应用模板（extends 框架 layout）
+examples/example_site/              # 这个包本身就是插件
+├── __init__.py                     # NAME / TEMPLATES_DIR / STATIC_DIR / ensure_indexes
+├── __main__.py                     # 取到插件模块并 create_app(plugins=[...])
+├── handlers.py                     # 全部自定义路由
+├── models.py                       # 自定义模型（ensure_indexes 自动建索引）
+├── templates/                      # 应用模板（extends 框架 layout）
 │   ├── example_hello.html
 │   ├── example_notes.html
 │   └── example_demo.html
-└── static/example.js              # 应用静态脚本（JSON API / WebSocket / POST 演示）
+└── static/example.js               # 应用静态脚本（JSON API / WebSocket / POST 演示）
 ```
 
 ## 关键点
 
-- **注册 handler**：`create_app(app_modules=['examples.example_site.handlers'])`，
-  模块内 `@app.route(url, name)` 装饰 `base.Handler` 子类。
-- **注册模型**：`create_app(model_modules=['examples.example_site.models'])`，
-  模块暴露 `ensure_indexes()` 即在启动时建索引。
-- **模板搜索路径**：框架目录在前、应用目录在后；应用可新增模板，不覆盖同名模板。
-- **静态资源**：`static_dirs` 首个目录挂 `/app-static/`，模板用
+- **插件即模块**：`create_app(plugins=[example_site, messages])`。导入模块本身就是
+  注册 —— `handlers.py` 里 `@app.route(url, name)` 装饰 `base.Handler` 子类。
+- **模板 / 静态 / 索引**：插件用 `TEMPLATES_DIR` / `STATIC_DIR` 属性声明目录，
+  用 `ensure_indexes()` 建索引，无需额外注册调用。
+- **模板搜索路径**：框架目录在前、插件目录在后；插件可新增模板，不覆盖同名模板。
+- **静态资源**：第一个声明 `STATIC_DIR` 的插件挂 `/app-static/`，模板用
   `app_static_url('example.js')`。
 - **前端**：示例复用框架已构建的 `vj4/ui` 产物，不需要自己的 webpack。
   若需页面级 JS（`*.page.js`），要自行配置 webpack 并把 `resolve.alias.vj`

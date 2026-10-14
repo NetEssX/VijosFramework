@@ -11,6 +11,7 @@ setuptools.setup(name='vj4',
                  package_data={
                    'vj4': ['locale/*.yaml',
                            'ui/templates/*.html',
+                           'plugins/*/templates/*.html',
                            'constant/*.py',
                            '.uibuild/*'],
                  },

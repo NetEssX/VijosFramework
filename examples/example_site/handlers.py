@@ -21,6 +21,9 @@ from vj4.util import pagination
 
 from examples.example_site import models
 
+# Contribute a navigation bar entry (see docs: 扩展导航栏与覆盖内置页面).
+app.register_nav_item('example_notes', title='Notes', icon='comment')
+
 NOTE_CREATED = 'example-note-created'
 VISIT_CACHE_KEY = 'example-demo-visits'
 

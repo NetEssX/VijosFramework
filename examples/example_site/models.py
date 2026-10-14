@@ -5,9 +5,9 @@ Demonstrates the framework's data layer:
 - `vj4.db.coll(name)` returns an async MongoDB collection (aiomongo).
 - `@argmethod.wrap` turns a coroutine into a CLI subcommand when the module is
   run as `python -m examples.example_site.models ...`.
-- `ensure_indexes()` is auto-discovered: register this module with
-  `create_app(model_modules=['examples.example_site.models'])` and its indexes
-  are created at startup together with the framework's own.
+- `ensure_indexes()` is collected from plugins: the site package re-exports it,
+  so passing the package to `create_app(plugins=[...])` creates these indexes at
+  startup together with the framework's own.
 """
 import datetime
 

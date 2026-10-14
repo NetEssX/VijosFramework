@@ -1,6 +1,6 @@
 <div class="header{% if no_path_section %} mini{% endif %}">
   <div class="header__content"><div class="row"><div class="columns">
-    <a class="header__logo" href="{{ reverse_url('home_main') }}" target="_self"></a>
+    <a class="header__logo" href="{{ reverse_url('home_main') }}" target="_self"{% if vj4.util.options.logo_url %} style="background-image: url('{{ vj4.util.options.logo_url }}')"{% endif %}></a>
   </div></div></div>
   {% include "partials/path.html" %}
 </div>

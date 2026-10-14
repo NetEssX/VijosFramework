@@ -61,7 +61,10 @@ def main():
       break
     else:
       atexit.register(lambda: os.kill(pid, signal.SIGTERM))
-  web.run_app(app.Application(), sock=sock, access_log=None, shutdown_timeout=0)
+  # Use the already-built application if the caller made one (e.g. via
+  # `create_app`), otherwise bootstrap the framework-only default.
+  application = app.get_application() or app.Application()
+  web.run_app(application, sock=sock, access_log=None, shutdown_timeout=0)
 
 if __name__ == '__main__':
   sys.exit(main())

@@ -3,7 +3,7 @@
 <div class="section side">
   <ol class="menu">
     {{ sidemenu.render_item('account--circle', 'user_detail', label='My Profile', uid=handler.user['_id']) }}
-    {{ sidemenu.render_item('comment--multiple', 'home_messages') }}
+    {% if plugin_enabled('messages') %}{{ sidemenu.render_item('comment--multiple', 'home_messages') }}{% endif %}
     <li class="menu__seperator"></li>
     {{ sidemenu.render_item('wrench', 'home_account') }}
     {{ sidemenu.render_item('sliders', 'home_preference') }}

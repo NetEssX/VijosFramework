@@ -1,0 +1,5 @@
+#English
+# Overriding a framework key is allowed: later directories win.
+home_preference: Preferences
+'Hello from the example site': Hello from the example site
+'Notes': Notes

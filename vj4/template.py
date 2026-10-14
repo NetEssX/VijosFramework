@@ -12,14 +12,22 @@ from vj4.util import json
 from vj4.util import misc
 from vj4.util import options
 
-# Directory holding the framework's own templates. Applications supply extra
-# directories through `vj4.app.create_app(template_dirs=[...])`; they are searched
-# after this one, so an application can add templates but not shadow these.
+# Directory holding the framework's own templates. Plugins supply extra
+# directories (their `TEMPLATES_DIR`) through `create_app(plugins=[...])`; they are
+# searched after this one, so a plugin can add templates but not shadow these.
 FRAMEWORK_TEMPLATE_DIR = path.join(path.dirname(__file__), 'ui', 'templates')
 
 # URL prefix under which an application's own static files are served. Keep in
 # sync with the mounting logic in `vj4.app`.
 APP_STATIC_PREFIX = 'app-static/'
+
+# The process-wide template environment, built by `vj4.app.Application`.
+_environment = None
+
+
+def get_environment():
+  """Return the process-wide template environment (built during app startup)."""
+  return _environment
 
 
 class Undefined(jinja2.runtime.Undefined):
@@ -43,10 +51,9 @@ class Environment(jinja2.Environment):
         autoescape=True,
         trim_blocks=True,
         undefined=Undefined)
-    # Register as the process-wide singleton. The name is hardcoded (instead of
-    # derived from the class) so subclassing or an application factory cannot
-    # leave the module name bound to the class and build a second environment.
-    globals()['Environment'] = lambda: self
+    # Register as the process-wide singleton. The class name itself is left
+    # alone, so `Environment(...)` remains callable by the factory.
+    globals()['_environment'] = self
 
     self.globals['vj4'] = vj4
     self.globals['static_url'] = lambda s: options.cdn_prefix + staticmanifest.get(s)

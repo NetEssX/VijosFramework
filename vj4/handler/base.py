@@ -150,7 +150,7 @@ class HandlerBase(setting.SettingMixin):
       return ''
 
   def build_path(self, *args):
-    return [('NetEssX', self.reverse_url('home_main')), *args]
+    return [(options.site_name, self.reverse_url('home_main')), *args]
 
   def reverse_url(self, name, **kwargs):
     return _reverse_url(name, **kwargs)
@@ -170,7 +170,7 @@ class HandlerBase(setting.SettingMixin):
       kwargs['path_components'] = self.build_path((self.translate(self.NAME), None))
     kwargs['reverse_url'] = self.reverse_url
     kwargs['datetime_span'] = functools.partial(_datetime_span, timezone=self.timezone)
-    return template.Environment().get_template(template_name).render(kwargs)
+    return template.get_environment().get_template(template_name).render(kwargs)
 
   def render_title(self, page_title=None):
     if not page_title:
@@ -329,9 +329,9 @@ def _get_csrf_token(session_id_binary):
 def _reverse_url(name, **kwargs):
   kwargs = {key: str(value) for key, value in kwargs.items()}
   if kwargs:
-    return str(app.Application().router[name].url_for(**kwargs))
+    return str(app.get_application().router[name].url_for(**kwargs))
   else:
-    return str(app.Application().router[name].url_for())
+    return str(app.get_application().router[name].url_for())
 
 
 @functools.lru_cache()

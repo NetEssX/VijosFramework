@@ -35,9 +35,11 @@
                   <span class="icon icon-edit"></span>
                 </a>
               {% endif %}
+              {% if plugin_enabled('messages') %}
                 <a class="profile-header__contact-item" href="{{ reverse_url('home_messages') }}" data-tooltip="{{ _('Send Message') }}">
                   <span class="icon icon-comment--multiple"></span>
                 </a>
+              {% endif %}
               {% if handler.has_priv(vj4.model.builtin.PRIV_USER_SET_CHEAT) %}
                 <a class="profile-header__contact-item" href="{{ reverse_url('user_set_cheat', uid=udoc['_id']) }}" data-tooltip="{{ _('Set user as Cheater') }}">
                   <span class="icon icon-block"></span>

@@ -12,9 +12,9 @@ _logger = logging.getLogger(__name__)
 async def ensure_all_indexes(*extra_modules):
   """Create indexes for every framework model, plus any extra modules passed in.
 
-  Applications register their own models by passing the imported module objects
-  (see `vj4.app.create_app(model_modules=[...])`); each is used only if it
-  exposes an `ensure_indexes()` coroutine.
+  Applications register their own models by passing plugin modules to
+  `vj4.app.create_app(plugins=[...])`; a module is used only if it exposes an
+  `ensure_indexes()` coroutine.
   """
   model_path = path.join(path.dirname(path.dirname(__file__)), 'model')
   for module_finder, name, ispkg in pkgutil.iter_modules([model_path]):

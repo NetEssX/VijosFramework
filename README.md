@@ -76,9 +76,19 @@ def main():
 
 ## 文档
 
-- [使用文档](docs/usage.md)：安装、配置项、扩展方式、认证流程、部署。
-- [API 文档](docs/api.md)：`create_app`、handler 基类与装饰器、模型、服务、工具、
-  模板全局与过滤器。
+文档使用 Sphinx 编写，源码在 `docs/`：
+
+```bash
+pip install -r docs/requirements.txt
+make -C docs html      # 产物：docs/_build/html/index.html
+```
+
+- 指南：[快速开始](docs/getting-started.rst) · [应用与配置](docs/application.rst) ·
+  [路由与 Handler](docs/handlers.rst) · [模板 / 翻译 / 静态资源](docs/templates.rst) ·
+  [数据模型](docs/data.rst) · [服务层](docs/services.rst) ·
+  [认证与用户](docs/auth.rst) · [插件](docs/plugins.rst) ·
+  [部署与分发](docs/deployment.rst)
+- [API 参考](docs/api.rst)：由 autodoc 从源码与 docstring 生成。
 
 ## 目录结构
 
@@ -111,7 +121,7 @@ docs/                 # 文档
 | `--cdn-prefix` | `/` | CDN 前缀 |
 | `--smtp-host` / `--smtp-user` / `--smtp-password` / `--mail-from` | - | 邮件 |
 
-完整列表见 [docs/usage.md](docs/usage.md)。
+完整列表见 [docs/application.rst](docs/application.rst)。
 
 ## 生产部署
 
@@ -133,7 +143,7 @@ python -m vj4.server --listen=unix:/var/run/vj4.sock --prefork=4
 
 - `aiomongo` 未发布到 PyPI，依赖以 git URL 声明，第三方 `pip install` 需要网络与
   git 访问权限。
-- 前端页面级 JS 的自动发现仅覆盖 `vj4/ui` 目录（见 [docs/usage.md](docs/usage.md)）。
+- 前端页面级 JS 的自动发现仅覆盖 `vj4/ui` 目录（见 [docs/templates.rst](docs/templates.rst)）。
 
 ## 许可证
 

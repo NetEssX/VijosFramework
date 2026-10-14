@@ -1,0 +1,11 @@
+#简体中文
+# Keys are the English source strings passed to `_()` in templates; a value here
+# overrides the framework's own translation. Loaded via the plugin's LOCALE_DIR.
+'Hello from the example site': 你好，这是示例站
+'This page is served by the example site on top of the framework.': 本页由示例站在框架之上渲染。
+'Notes': 笔记
+'Latest notes': 最新笔记
+'Create': 新建
+'No notes yet.': 还没有笔记。
+'Framework demo': 框架功能演示
+'Live updates': 实时更新

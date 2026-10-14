@@ -80,7 +80,7 @@ class InvalidTokenError(ForbiddenError):
 
 
 class VerifyPasswordError(ForbiddenError):
-  """Error with the `verify password', not password verification error."""
+  """Raised when the two entered passwords do not match."""
   @property
   def message(self):
     return "Passwords don't match."

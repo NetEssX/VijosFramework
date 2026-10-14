@@ -1,0 +1,11 @@
+// Framework styling globals: palette, typography and helper functions.
+//
+// Split out of `common.inc.styl` so a project with its own webpack can inject
+// this file without pulling in build-generated partials (the iconfont layer) or
+// the rupture breakpoints. The framework's own build keeps injecting
+// `common.inc.styl`, which layers those on top of this file.
+@import 'color.inc.styl'
+@import 'variables.inc.styl'
+@import 'easing.inc.styl'
+@import 'rem.inc.styl'
+@import 'functions.inc.styl'
