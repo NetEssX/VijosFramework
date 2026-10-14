@@ -1,0 +1,49 @@
+{% extends "layout/basic.html" %}
+{% block content %}
+<div class="section">
+  <div class="section__header">
+    <h1 class="section__title">{{ _('Framework demo') }}</h1>
+  </div>
+  <div class="section__body typo">
+    <h2>{{ _('Markdown filter') }}</h2>
+    {{ markdown_sample|markdown }}
+
+    <h2>{{ _('nl2br filter') }}</h2>
+    <p>{{ multiline_text|nl2br }}</p>
+
+    <h2>{{ _('Formatters') }}</h2>
+    <ul>
+      <li>format_size(12345678) = {{ size_bytes|format_size }}</li>
+      <li>format_seconds(3725) = {{ duration_seconds|format_seconds }}</li>
+      <li>json = {{ {'visits': visits, 'note_count': note_count}|json }}</li>
+    </ul>
+
+    <h2>{{ _('smallcache') }}</h2>
+    <p>{{ _('Visits counted in this process') }}: {{ visits }}</p>
+
+    <h2>{{ _('Live updates') }}</h2>
+    <p>{{ _('Open this page twice; creating a note is pushed to both.') }}</p>
+    <p id="ws-status">{{ _('connecting...') }}</p>
+    <ul id="ws-log"></ul>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section__header">
+    <h1 class="section__title">{{ _('Markdown preview (POST)') }}</h1>
+  </div>
+  <div class="section__body">
+    <form id="preview-form">
+      <div class="row"><div class="columns">
+        <label class="material textbox">{{ _('Markdown source') }}
+          <textarea name="text" rows="4">**hello** $x^2$</textarea>
+        </label>
+      </div></div>
+      <input type="submit" class="rounded button" value="{{ _('Preview') }}">
+    </form>
+    <div id="preview-result" class="typo"></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="{{ app_static_url('example.js') }}"></script>
+{% endblock %}

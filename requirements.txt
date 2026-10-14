@@ -1,0 +1,21 @@
+aiohttp>=3.6.0,<3.8.0
+jinja2>=3.1
+sockjs>=0.7.0,<0.10.0
+Markdown>=3.3
+accept
+# Cross-process pub/sub (private messages, live updates). Only needed if you use
+# vj4.service.bus / vj4.service.queue or the built-in messages feature; a single
+# process still boots without a running broker (see vj4/app.py).
+aioamqp
+aiosmtplib>=3.0.2,<4
+pytz
+coloredlogs
+httpagentparser
+geoip2
+GitPython
+PyYAML
+# Async MongoDB driver. Not on PyPI; install from the fork below.
+git+https://github.com/iceboy233/aiomongo
+yarl
+aiohttp-sentry
+bleach==4.1.0

@@ -1,0 +1,99 @@
+{% extends "layout/basic.html" %}
+{% block content %}
+
+<div class="lnd-hero">
+  <img src="{{ _('https://netessx.com/statics/img/logo.png') }}" alt="NetEssX"
+       onerror="this.style.display='none'">
+  <h1>{{ _('NetEssX') }}</h1>
+  <p class="tagline">{{ _('An open-source innovation collective — building secure, practical, and fun software for the global developer community.') }}</p>
+  <p>
+    <a href="//netessx.com" class="btn-primary">{{ _('Visit our main site') }}</a>
+    <a href="{{ reverse_url('user_login') }}" class="btn-secondary" name="nav_login">{{ _('Sign In') }}</a>
+  </p>
+</div>
+
+<div class="lnd-section">
+  <h2>{{ _('What is NetEssX?') }}</h2>
+  <p class="sub">{{ _('Founded in 2026 by tech geeks and open-source enthusiasts. We believe technology can change the world — and open-source is the best way to make it happen.') }}</p>
+  <div class="lnd-values">
+    <div class="card">
+      <span class="icon icon-lab"></span>
+      <h4>{{ _('Fully Open Source') }}</h4>
+      <p>{{ _('Every project is publicly available on GitHub, welcoming contributions from all.') }}</p>
+    </div>
+    <div class="card">
+      <span class="icon icon-user--multiple"></span>
+      <h4>{{ _('Community Driven') }}</h4>
+      <p>{{ _('Built with and for the community — your feedback shapes our direction.') }}</p>
+    </div>
+    <div class="card">
+      <span class="icon icon-star"></span>
+      <h4>{{ _('Continuous Innovation') }}</h4>
+      <p>{{ _('We constantly explore new technologies and push the boundaries of what is possible.') }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="lnd-section">
+  <h2>{{ _('Our Projects') }}</h2>
+  <p class="sub">{{ _('From security to education to gaming — exploring what open-source can achieve.') }}</p>
+  <div class="lnd-projects">
+    <div class="card">
+      <h3><span class="icon icon-security"></span> xCaptcha</h3>
+      <p>{{ _('A lightweight, high-security CAPTCHA solution. Supports multiple verification methods with extensive customization options. Easy to integrate into any website or app.') }}</p>
+      <p class="tags"><span class="icon icon-tag"></span> PHP · MySQL</p>
+    </div>
+    <div class="card">
+      <h3><span class="icon icon-code"></span> AKIOI OJ</h3>
+      <p>{{ _('A full-featured online judge platform. Supports multiple languages, real-time evaluation, and leaderboards for algorithm training and competitive programming.') }}</p>
+      <p class="tags"><span class="icon icon-tag"></span> Python · Docker · MongoDB</p>
+    </div>
+    <div class="card">
+      <h3><span class="icon icon-play"></span> RealAmongus</h3>
+      <p>{{ _('Bring Among Us into the real world via mobile devices. Real-time GPS-based gameplay perfect for parties, team building, and social events.') }}</p>
+      <p class="tags"><span class="icon icon-tag"></span> Android · Socket.io · GPS</p>
+    </div>
+    <div class="card">
+      <h3><span class="icon icon-global"></span> PigBotFramework</h3>
+      <p>{{ _('A complete OneBot v11/v12 chatbot framework. Highly extensible and easy to get started — the next-gen bot framework for everyone.') }}</p>
+      <p class="tags"><span class="icon icon-tag"></span> Python</p>
+    </div>
+  </div>
+</div>
+
+<div class="lnd-section lnd-sso">
+  <h2>{{ _('One Account for All NetEssX Services') }}</h2>
+  <p>{{ _('Your NetEssX account is your universal key. Use one set of credentials across every service — the AKIOI online judge, xCaptcha dashboards, and more. No repeated registrations, no fragmented identities.') }}</p>
+  <div class="features">
+    <div class="item">
+      <span class="icon icon-check--circle"></span>
+      <p><strong>{{ _('Single Sign-On') }}</strong></p>
+      <p>{{ _('Log in once, access everything.') }}</p>
+    </div>
+    <div class="item">
+      <span class="icon icon-check--circle"></span>
+      <p><strong>{{ _('Centralized Profile') }}</strong></p>
+      <p>{{ _('Manage your identity in one place.') }}</p>
+    </div>
+    <div class="item">
+      <span class="icon icon-check--circle"></span>
+      <p><strong>{{ _('Unified Experience') }}</strong></p>
+      <p>{{ _('Seamless navigation across all platforms.') }}</p>
+    </div>
+    <div class="item">
+      <span class="icon icon-check--circle"></span>
+      <p><strong>{{ _('OAuth 2.0 Ready') }}</strong></p>
+      <p>{{ _('Secure authorization for third-party apps.') }}</p>
+    </div>
+  </div>
+</div>
+
+<div class="lnd-cta">
+  <h2>{{ _('Join Our Open-Source Journey') }}</h2>
+  <p>{{ _('Whether you are an experienced developer or just starting out, we welcome you. Learn new technologies, contribute to exciting projects, and connect with like-minded people.') }}</p>
+  <p>
+    <a href="{{ reverse_url('user_login') }}" class="rounded button" name="nav_login">{{ _('Sign In') }}</a>
+    <a href="https://github.com/NetEssX" class="rounded button" target="_blank" rel="noopener noreferrer"><span class="icon icon-github"></span> GitHub</a>
+  </p>
+</div>
+{% endblock %}

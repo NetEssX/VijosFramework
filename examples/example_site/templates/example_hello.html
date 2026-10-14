@@ -1,0 +1,17 @@
+{% extends "layout/basic.html" %}
+{% block content %}
+<div class="section">
+  <div class="section__header">
+    <h1 class="section__title">{{ _('Hello from the example site') }}</h1>
+  </div>
+  <div class="section__body typo">
+    <p>{{ _('This page is served by the example site on top of the framework.') }}</p>
+    <p>{{ _('Its template lives in the application, not the framework.') }}</p>
+    <p>
+      <a href="{{ reverse_url('home_main') }}" class="rounded button">{{ _('Home') }}</a>
+      <a href="{{ reverse_url('user_login') }}" class="rounded primary button">{{ _('Sign In') }}</a>
+    </p>
+  </div>
+</div>
+<script src="{{ app_static_url('example.js') }}"></script>
+{% endblock %}

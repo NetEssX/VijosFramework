@@ -1,0 +1,55 @@
+{% extends "layout/basic.html" %}
+{% import "components/paginator.html" as paginator with context %}
+{% block content %}
+<div class="section">
+  <div class="section__header">
+    <h1 class="section__title">{{ _('Notes') }} ({{ count }})</h1>
+  </div>
+  <div class="section__body">
+    {% if handler.has_priv(vj4.model.builtin.PRIV_USER_PROFILE) %}
+    <form method="post" action="{{ reverse_url('example_notes_new') }}">
+      <input type="hidden" name="csrf_token" value="{{ handler.csrf_token }}">
+      <input type="hidden" name="operation" value="create">
+      <div class="row"><div class="columns medium-6">
+        <label class="material textbox">{{ _('Title') }}
+          <input name="title" type="text" required>
+        </label>
+      </div></div>
+      <div class="row"><div class="columns">
+        <label class="material textbox">{{ _('Content') }}
+          <textarea name="content" rows="3"></textarea>
+        </label>
+      </div></div>
+      <input type="submit" class="rounded primary button" value="{{ _('Create') }}">
+    </form>
+    {% else %}
+    <p class="typo">
+      {{ _('Sign in to create a note.') }}
+      <a href="{{ reverse_url('user_login') }}" class="rounded primary button">{{ _('Sign In') }}</a>
+    </p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="section">
+  <div class="section__header">
+    <h1 class="section__title">{{ _('Latest notes') }}</h1>
+  </div>
+  <div class="section__body">
+    <ol class="menu">
+      {% for note in notes %}
+      <li class="menu__item">
+        <div class="menu__link">
+          <strong>{{ note['title'] }}</strong>
+          <small class="supplementary">{{ datetime_span(note['create_at']) }}</small>
+        </div>
+      </li>
+      {% else %}
+      <li class="menu__item"><div class="menu__link">{{ _('No notes yet.') }}</div></li>
+      {% endfor %}
+    </ol>
+    {{ paginator.render(page, num_pages) }}
+  </div>
+</div>
+<script src="{{ app_static_url('example.js') }}"></script>
+{% endblock %}

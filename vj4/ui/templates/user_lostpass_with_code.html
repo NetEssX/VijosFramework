@@ -1,0 +1,24 @@
+{% extends "layout/immersive.html" %}
+{% block content %}
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>{{ _('Reset Password') }}</h1>
+    <form method="POST">
+      <div class="field">
+        <label>{{ _('Username') }}</label>
+        <input type="text" value="{{ uname }}" disabled>
+      </div>
+      <div class="field">
+        <label>{{ _('New Password') }}</label>
+        <input name="password" type="password" autofocus>
+      </div>
+      <div class="field">
+        <label>{{ _('Repeat Password') }}</label>
+        <input name="verify_password" type="password">
+      </div>
+      <input type="submit" value="{{ _('Reset Password') }}" class="btn-submit">
+    </form>
+  </div>
+</div>
+{% endblock %}

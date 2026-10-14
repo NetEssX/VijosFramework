@@ -1,0 +1,737 @@
+#正體中文
+---
+(None): (無)
+NetEssX: NetEssX
+Online IDE: 在线IDE
+GenerateTestCase: 生成测试数据
+Download Problem Data: 下载测试数据
+Login to Download Problem Data: 登录以下载测试数据
+Tools: 工具
+Recommended: 推荐
+Recommended Problems: 推荐题目
+admin_dashboard: 管理员面板
+admin_user: 管理用户
+admin_privilege: 管理特权
+Welcome to NetEssX Admin Dashboard: 欢迎来到管理员面板
+"User {0}: Privilege": "用户{0}的特权"
+Edit Tags: 编辑TAG
+Edit Privilege: 编辑特权
+Privileges: 特权
+Update Privilege: 更新特权
+Badge alternate with spaces: TAG（以空格相间）
+Set badge: 设置TAG
+Basic privileges: 基础特权
+Modifying User Privileges: 修改用户特权
+Modifying User Permissions: 修改用户权限
+Use Profile: 使用个人资料
+Register User: 注册用户
+View problem data: 查看题目数据
+View pretest data: 查看自测数据
+View your own self-test data: 查看自己的自测数据
+View Submitted Code: 查看评测记录的代码
+View hidden record: 查看隐藏的评测记录
+Write Record: 写入评测记录
+View All Domains: 查看所有域
+Manage All Domains: 管理所有域
+View User Secret: 查看用户Secret
+View judge statistics: 查看评测数据
+Create File: 创建文件
+File space unlimited: 无限制的文件空间
+Delete File: 删除文件
+Delete yourself file: 删除自己文件
+Cheater Manager: 作弊管理者
+Memorial Account Manager: 纪念账号管理者
+Use Admin Dashboard: 使用管理员面板
+API: API
+About: 關於
+Accepted: 已通過
+Accepted Ratio: 通過率
+Active Sessions: 活動會話
+Arguments: 參數
+Attend Contest: 參加比賽
+Attended: 已參加
+Login to Attend Contest: 登入後參加比賽
+No Permission to Attend Contest: 您沒有許可權參加比賽
+Begin Date: 開始日期
+Begin Time: 開始時間
+'Top {} users': '前{}用户'
+Belongs to: 屬於
+Bio: 個人簡介
+Bio Visibility: 個人簡介可見性
+Blog: 部落格
+Boom!: 炸了！
+wiki_oj: NetEssX 使用
+Browser: 瀏覽器
+? By signing up a NetEssX universal account, you can use almost all services provided by us.
+: 註冊一個 NetEssX 通用賬戶，您几乎就可以使用我們提供的所有服務。
+Cheater: 作弊者
+Memorial Account: 纪念账号
+Please allow us to bid a final farewell here to commemorate the memories and footprints left in NetEssX: 请允许我们在此献上最后的告别，以纪念其在 NetEssX 留下的回忆与足迹
+CLOSE: 關閉
+Cancel: 取消
+Ok: 確定
+Category: 分類
+Change Email: 修改電子郵件
+Change Password: 修改密碼
+Code: 程式碼
+Comments: 評論
+Contact Us: 聯絡我們
+Content: 內容
+Contest: 比賽
+Contest Scoreboard: 比賽成績表
+contest_main: 比賽
+contest_create: 創建比賽
+contest_edit: 編輯比賽
+contest_scoreboard: 比賽成績表
+Create: 創建
+Create Contest: 創建比賽
+Create Homework: 創建功課
+Create Discussion: 創建討論
+Create Discussion in {0}: 在 {0} 下創建討論
+Create Problem: 創建題目
+Create a contest: 創建一個比賽
+Create a Discussion: 創建一個討論
+Login to Create a Discussion: 登入後創建討論
+No Permission to Create a Discussion: 您沒有許可權創建討論
+Create a problem: 創建一個題目
+Current Email: 當前電子郵件
+Current Location: 當前位置
+Current Password: 當前密碼
+Default Code Language: 預設程式碼語言
+Default Code Template: 預設程式碼模板
+If left blank, the built-in template of the corresponding language will be used.: 若留空，則將使用對應語言的內建程式碼模板。
+Development: 開發
+Difficulty: 難度
+Disabled: 關閉
+Discussion Nodes: 討論節點
+Discussions: 討論
+Don't have an account?: 還沒有賬戶？
+Pretest Data: 自測資料
+Problem Data: 題目資料
+Download: 下載
+Duration (hours): 持續時間 (小時)
+Edit Problem: 編輯題目
+Email: 電子郵件
+Email Visibility: Email 可見性
+Enabled: 開啟
+Footer: 頁尾
+Forgot password or username?: 忘記密碼或者使用者名？
+Gender: 性別
+Gender Visibility: 性別可見性
+Gravatar Email: 头像图片地址
+'Hello! You can click following link to sign up your NetEssX account:': 您好！您可以點選以下連結來註冊您的 NetEssX 賬戶：
+'Hello, {0}! You can click following link to reset the password of your NetEssX account:': 您好，{0}！您可以點選以下連結來重置您
+  NetEssX 賬戶的密碼：
+'Hello, {0}! You can click following link to active your new email of your NetEssX account:': 您好，{0}！您可以點選以下連結來啟用您
+  NetEssX 賬戶的新電子郵件地址：
+Confirmation mail has been sent to your new email.: 確認郵件已經發送到您的新電子郵箱。
+Help: 幫助
+Hide all tags: 隱藏所有標籤
+Hide categorical tags: 隱藏分類標籤
+If enabled, source code will be emailed to you after the submission is accepted.: 如果啟用，在您通過題目後，原始碼會以
+  Email 的形式傳送給您。
+In following training plans: 在下列訓練計劃中
+In following homework: 在以下功課中
+Information: 資訊
+It works!: 它成了！
+Judged At: 評測時間
+Judging Queue: 評測佇列
+Language: 語言
+Last Update At: 最後活動時間
+Location: 位置
+Login: 登入
+Logout: 登出
+Logout All Sessions: 登出所有會話
+Logout This Session: 登出該會話
+Lost Password: 忘記密碼
+Memory: 記憶體
+Memory Cost: 記憶體佔用
+Messages: 站內訊息
+My Profile: 我的資料
+New Email: 新電子郵件
+New Password: 新密碼
+Oh, there is no task in the queue!: 喔，佇列中目前沒有任務。
+Oops!: Oops!
+Open Scratchpad: 進入線上程式設計模式
+Open Source: 開源
+Operating System: 作業系統
+Password: 密碼
+Password reset mail has been sent to your email.: 密碼重置郵件已傳送到您的電子郵箱。
+Peak Memory: 峰值記憶體
+Pretest?: 自測?
+Privacy: 隱私
+Problem: 題目
+Problem Set: 題庫
+Problem Settings: 題目設定
+Problem Solution: 題解列表
+Problem Solution List: 題解列表
+Problem Tags Visibility: 題目標籤可見性
+Problems: 題目
+Problems Sets: 題庫
+Public: 公開
+Published at: 發表於
+QQ Group: QQ 群
+QQ Visibility: QQ 可見性
+WeChat: 微信
+WeChat Visibility: 微信可見性
+Quit Scratchpad: 退出線上程式設計模式
+Recent Activities: 最近活動
+Registered at: 註冊於
+Related: 相關
+Related Discussions: 相關討論
+Remember me: 記住我
+Repeat Password: 重複密碼
+Reply: 回覆
+Reset Password: 重置密碼
+Rule: 規則
+SIGN IN: 登入
+Save All Changes: 儲存所有修改
+Saved session: 已儲存的會話
+Score: 分數
+Secret: 保密
+Secret (visible to admins): 保密（對管理員可見）
+Security: 安全
+Select a node to create discussion.: 選擇一個節點來發表討論。
+Send: 傳送
+Send Code after acceptance: 通過題目後傳送原始碼
+Send Password Reset Email: 傳送密碼重置郵件
+Send Verification Email: 傳送驗證郵件
+Service Status: 服務狀態
+Settings: 設定
+Show all tags: 顯示所有標籤
+Sign In: 登入
+Sign Up: 註冊
+Sign Up Now: 現在註冊
+Sign up mail has been sent to your email.: 註冊郵件已經發送到您的電子郵箱。
+Solutions: 題解
+'Solved {0} problems, RP: {1} (No. {2})': '解決了 {0} 道題目，RP: {1} (No. {2})'
+Sorry: 對不起
+Sorry, there is no problem in the problem set: 題庫中沒有題目
+Solutions Liked: 題解被贊
+Statistics: 統計
+Status: 狀態
+Star: 收藏
+Unstar: 取消收藏
+Star Topic: 收藏討論
+Unstar Topic: 取消收藏
+Status is hidden: 狀態已隱藏
+Submission Statistics: 遞交統計
+Submission: 遞交
+Submissions: 遞交
+Submit: 遞交
+'# Submissions': '遞交數'
+'# My Submissions': '我的遞交數'
+Login to Submit: 登入後遞交
+No Permission to Submit: 您沒有許可權遞交
+Submit At: 遞交時間
+Submit By: 遞交者
+Submit Time: 遞交時間
+Support: 支援
+Technical Information: 技術資訊
+Temporary session: 臨時會話
+This email was sent by {0} automatically, and please do not reply directly.: 這封郵件由 {0} 自動傳送，請勿直接回復。
+This is the current session: 這是當前的會話
+Time Cost: 耗時
+Title: 標題
+Total Time: 總耗時
+Type: 類型
+UI Language: 使用者介面語言
+Timezone: 時區
+Unknown: 未知
+Update: 更新
+Uploaded By: 上傳者
+Upload Problem: 上傳題目
+User: 使用者
+Username: 使用者名
+Using your NetEssX universal account: 使用您的 NetEssX 通用賬戶
+View Problem: 檢視題目
+View or create discussion: 檢視與發表討論
+View or submit solution: 檢視與發表題解
+Visible to registered users: 對註冊使用者可見
+Vote: 投票
+We use Gravatar to present your avatar icon.: 我們使用 Gravatar 服務來呈現您的頭像。
+Whether to show tags in the problem list.: 是否在題目列表中顯示題目的標籤。
+Write Your Comment: 發表您的評論
+Write Your Solution: 發表您的題解
+author: 作者
+content: 內容
+current domain: 當前域
+currently offline: 目前離線
+discussion_create: 創建討論
+discussion_main: 討論
+discussion_node: 討論
+error: 錯誤
+home_account: 賬戶設定
+home_domain_account: 當前域的設定
+home_preference: 偏好設定
+home_messages: 站內訊息
+home_security: 安全設定
+home_domain: 我的域
+Homework: 功課
+Homework Introduction: 功課介紹
+homework_main: 功課
+homework_create: 創建功課
+homework_edit: 編輯功課
+homework_scoreboard: 成績表
+judge_playground: 評測遊樂場
+last active at: 最後活動於
+last login at: 最後登入於
+no discussion yet...: 目前沒有討論…
+pager_first: « 第一頁
+pager_last: 末頁 »
+pager_next: 下一頁 ›
+pager_previous: ‹ 前一頁
+problem_create: 創建題目
+problem_edit: 編輯題目
+problem_main: 題庫
+problem_solution: 題解
+problem_submit: 遞交程式碼
+problem_settings: 題目設定
+record_detail: 記錄詳情
+record_main: 評測佇列
+reply: 回覆
+setting_usage: 使用偏好
+setting_info: 個人資訊
+setting_display: 顯示偏好
+setting_privacy: 隱私
+setting_customize: 自訂
+title: 標題
+training_main: 訓練
+user_detail: 使用者
+user_login: 登入
+user_logout: 登出
+user_lostpass: 忘記密碼
+user_register: 註冊
+'{0} comments': '{0} 條評論'
+'{0} solutions': '{0} 條題解'
+'{0} views': '{0} 次檢視'
+New: 創建
+Pretest: 自測
+Add: 新增
+Remove: 移除
+Add new data: 新增新資料
+Remove this data: 移除這組資料
+Sample Input: 輸入資料
+Sample Output: 輸出資料
+Records: 評測記錄
+Refresh Records: 重新整理評測記錄
+Refresh: 重新整理
+Report: 舉報
+Run Pretest: 運行自測
+Pretest Your Code: 使用自定義資料測試
+Submit Solution: 遞交評測
+Submit Your Code: 遞交程式碼進行正式評測
+Toggle Pretest Panel: 切換自測面板
+Toggle Records Panel: 切換評測記錄面板
+Recent {0} Records: 最近 {0} 條記錄
+You have not submitted any solutions for this problem: 您在該題下沒有遞交過任何解答
+Submit to Judge: 遞交以評測
+Code language: 程式碼語言
+'Yes': 是
+'No': 否
+Comment: 評論
+Share: 分享
+Delete: 刪除
+Highlight: 高亮討論
+End at: 結束於
+Action: 動作
+Rejudge: 重測
+Oops, there are no results.: 呀，沒有結果。
+My Domains: 我的域
+What is domain?: 什麼是域?
+View: 檢視
+Manage: 管理
+home_domain_create: 創建域
+Create Domain: 創建域
+Properties: 屬性
+Access Control: 訪問控制
+domain_main: 首頁
+domain_manage: 管理域
+domain_manage_dashboard: 概況
+domain_manage_edit: 編輯域資料
+domain_manage_join_applications: 加域申請
+domain_manage_role: 管理角色
+domain_manage_user: 管理使用者
+domain_manage_permission: 管理許可權
+Update Permission: 更新許可權
+Roles: 角色
+Your role: 您的角色
+Your permission: 您的許可權
+Edit Domain: 編輯域
+You don't own any domain and don't have privilege to create domain.: 您不擁有任何域也沒有創建域的特權。
+An error has occurred.: 發生了一個錯誤。
+Path {0} not found.: 路徑 {0} 不存在。
+Field {0} or {1} validation failed.: 欄位 {0} 或 {1} 驗證失敗。
+Field {0} validation failed.: 欄位 {0} 驗證失敗。
+Unknown field {0}.: 未知欄位 {0}。
+Passwords don't match.: 驗證密碼不匹配。
+User {0} already exists.: 使用者 {0} 已存在。
+Invalid user {0} or password.: 使用者 {0} 不存在或密碼錯誤。
+Document {2} not found.: 文件 {2} 不存在。
+Data of Problem {0} not found.: 題目 {0} 的資料缺失。
+You're not logged in.: 您沒有登入。
+You don't have the required privilege.: 您沒有相應的特權。
+You don't have the required permission ({0}) in this domain.: 您在該域中無相應許可權 ({0})。
+You've already voted.: 您已經投過票。
+User {0} not found.: 使用者 {0} 不存在。
+Current password doesn't match.: 當前密碼輸入錯誤。
+Discussion category {1} already exists.: 討論分類 {1} 已經存在。
+Discussion category {1} not found.: 討論分類 {1} 不存在。
+Discussion node {1} already exists.: 討論節點 {1} 已經存在。
+Discussion node {1} not found.: 討論節點 {1} 不存在。
+Discussion {1} not found.: 討論 {1} 不存在。
+Message {0} not found.: 訊息 {0} 不存在。
+Domain {0} not found.: 域 {0} 不存在。
+Domain {0} already exists.: 域 {0} 已經存在。
+You've already attended this contest.: 您已經參加本次比賽。
+You haven't attended this contest yet.: 您還沒有參加本次比賽。
+Contest scoreboard is not visible.: 當前比賽成績表隱藏，暫不可顯示。
+Problem {1} not found.: 題目 {1} 不存在。
+Training requirement is not satisfied.: 不滿足訓練條件。
+Record {0} not found.: 記錄 {0} 不存在。
+'{0} limit exceeded (limit: {2} operations in {1} seconds).': '{0} 超過頻率限制。限制：{1} 秒內最多 {2} 次操作。'
+Domain ID cannot be changed once the domain is created.: 在創建後不能更改 ID。
+'A domain ID cannot be changed after creation. It is supposed to be:': '創建後將無法更改 ID。ID 必須滿足以下條件：'
+Unique: 唯一
+Not wrapped with space: 兩側不含空格
+Not started with a number: 不以數字開頭
+Without slashes or backslashes: 不含斜槓和反斜槓
+Username / UID: 使用者名或 UID
+Last Submit At: 最後遞交於
+Start at: 開始於
+Duration: 持續時間
+hour(s): 小時
+Not Attended: 未參加
+Live...: 正在進行…
+Ready (☆▽☆): 馬上開始 (☆▽☆)
+View Details: 檢視詳情
+All Contests: 所有比賽
+All Homeworks: 所有功課
+No Submissions: 沒有遞交
+Do not discuss solutions otherwise you will be regarded as cheating and then lose qualifications.: 請勿討論解法，否則以作弊論處並且將失去參賽資格。
+Please attend contest to see the problems.: 請參加比賽來檢視題目。
+This contest is not live.: 比賽沒有開始。
+contest_detail_problem_submit: 遞交比賽程式碼
+Host: 主持人
+Rank: 排名
+Solve: 解決
+Time: 時間
+required: 必填
+Will be used as the domain icon.: 將被用作域圖示。
+My Role: 我的角色
+What's domain?: 什麼是域？
+Visit: 檢視
+delete: 刪除
+User ID: 使用者 ID
+'{0}: Users': '{0}: 使用者'
+'{0}: Roles': '{0}: 角色'
+'{0}: Permissions': '{0}: 許可權'
+Role: 角色
+Select a role: 選擇一個角色
+Add User: 新增使用者
+Add User to Domain: 新增使用者到域
+Remove Selected User from Domain: 將所選使用者移出域
+Set Roles for Selected User: 設定所選使用者的角色
+Create Role: 創建角色
+Role name can only contains numbers, letters and underscores.: 角色名稱只能包含數字、字母和下劃線。
+Built-in: 內建
+Always granted all privileges: 總是擁有所有域許可權
+Valid for visitors: 對未登入的遊客有效
+Valid for registered users who are not members of the domain: 對域外註冊使用者有效
+User-defined role: 使用者定義的角色
+Users: 使用者
+Delete Selected Roles: 刪除所選角色
+Owner: 所有者
+Permission: 許可權
+Permissions: 許可權
+View this domain: 檢視此域
+Edit permissions of a role: 修改角色許可權
+Show MOD badge: 展示 MOD 徽章
+Edit description of this domain: 修改此域描述
+Create problems: 創建題目
+Edit problems: 修改題目
+Edit own problems: 修改自己的題目
+View problems: 檢視題目
+Submit problem: 遞交題目
+Read data of problem: 讀取題目資料
+Read data of own problems: 讀取自己題目的資料
+Read record codes: 讀取記錄的程式碼
+Rejudge problems: 重測題目
+Rejudge records: 重測記錄
+View problem solutions: 檢視題解
+Create problem solutions: 創建題解
+Vote problem solutions: 為題解投票
+Edit problem solutions: 修改題解
+Edit own problem solutions: 修改自己的題解
+Delete problem solutions: 刪除題解
+Delete own problem solutions: 刪除自己的題解
+Reply problem solutions: 回覆題解
+Edit problem solution replies: 修改題解的回覆
+Edit own problem solution replies: 修改題解中自己的回覆
+Delete problem solution replies: 刪除題解的回覆
+Delete own problem solution replies: 刪除題解中自己的回覆
+View discussions: 檢視討論
+Create discussions: 創建討論
+Highlight discussions: 高亮討論
+Edit discussions: 修改討論
+Edit own discussions: 修改自己的討論
+Delete discussions: 刪除討論
+Delete own discussions: 刪除自己的討論
+Reply discussions: 回覆討論
+Edit discussion replies: 修改討論的回覆
+Edit own discussion replies: 修改討論中自己的回覆
+Edit discussion replies of own discussion: 修改自己討論中的回覆
+Delete discussion replies: 刪除討論回覆
+Delete own discussion replies: 刪除討論中自己的回覆
+Delete discussion replies of own discussion: 刪除自己討論中的回覆
+View contests: 檢視比賽
+View contest scoreboard: 檢視比賽成績表
+View hidden contest submission status and scoreboard: 檢視隱藏的比賽遞交狀態和成績表
+Create contests: 創建比賽
+Attend contests: 參加比賽
+View training: 檢視訓練
+Have ALL PERMISSIONS in this domain: 在此域中擁有全部許可權
+Select User: 選擇使用者
+Submitted: 已遞交
+timeago_locale: zh_TW
+Live: 正在進行
+Ready: 即將開始
+Done: 已結束
+About Markdown: 關於 Markdown
+Inline codes: 行內程式碼
+Code blocks: 程式碼區塊
+Inline formulas: 行內公式
+Formula blocks: 公式區塊
+Links: 連結
+Text: 文字
+Images: 圖片
+Description: 說明
+Learn More: 瞭解更多
+CommonMark Syntax: CommonMark 語法
+LaTeX Expressions: LaTeX 表示式
+Hidden: 隱藏
+We will check code similarity after this contest.: 我們會在賽後檢查程式碼相似度。
+Dataset: 測試資料
+'Current dataset: {0}': '當前測試資料: {0}'
+Upload: 上傳
+No dataset at present.: 出题人太菜，暫無測試資料。
+All: 全部
+All {0} Contests: 所有 {0} 比賽
+Show: 顯示
+There are no contests...: 沒有比賽…
+View Contest: 檢視比賽
+Cancel Score: 取消成績
+score canceled: 成績取消
+You have permissions to create problems for this domain.: 您有許可權為此域創建題目。
+Sort by: 排序
+'↓ # Enrollees': '↓ 參與人數'
+'↓ # Likes': '↓ 贊數'
+'↓ # Stars': '↓ 收藏數'
+'↓ # Comments': '↓ 評論數'
+'↓ Create Time': '↓ 創建時間'
+'↓ Update Time': '↓ 更新時間'
+Enrolled: 已參加
+Create Training Plan: 創建訓練計劃
+New Training Plan: 新訓練計劃
+View Owned Training Plans: 檢視自己的訓練計劃
+You can create your own training plans and share with others.: 您可以創建您自己的訓練計劃並且與他人分享。
+no_translation_warn: <blockquote class="warn">這部分內容正在翻譯。</blockquote>
+Set Role: 設定角色
+Set Roles for selected users: 為所選使用者設定角色
+Please select at least one user to perform this operation.: 請選擇至少一個使用者來進行操作。
+Confirm removing the selected users from this domain?: 您確定將所選使用者從此域中移除嗎？
+Their account will not be deleted and they will be with the default role when visiting this domain.: 他們的賬號不會被刪除，並且之後將以 default 角色訪問此域。
+Selected users have been removed from the domain.: 所選使用者已從此域中移除。
+Role has been updated to {0} for selected users.: 所選使用者角色已更新為 {0}。
+Role has been updated to {0}.: 角色已更新為 {0}。
+Confirm deleting the selected roles?: 您確定刪除所選角色嗎？
+Users with those roles will be removed from the domain.: 擁有這些角色的使用者將從此域中移除。
+Selected roles have been deleted.: 所選角色已刪除。
+Please select at least one role to perform this operation.: 請選擇至少一個角色來進行操作。
+Domain {0} is bulit-in and cannot be modified.: 域 {0} 為內建，不可修改。
+perm_general: 一般
+perm_problem: 題庫
+perm_record: 記錄
+perm_problem_solution: 題解
+perm_discussion: 討論
+perm_contest: 比賽
+perm_training: 訓練
+discussion_edit: 編輯討論
+At least 4 characters: 至少 4 個字元
+Contact: 聯絡
+Click here to chat with me: 點選這裡與我聊天
+Partic.: 參賽人數
+'{0} discussions': '{0} 條討論'
+Recent Submissions: 最近遞交
+Oh, the user hasn't submitted yet!: 啊哦，此用戶尚未遞交......
+Lang.: 語言
+Oh, the user hasn't provide any problems yet!: 啊哦，此用戶尚未提供題目......
+Problem List: 供題列表
+Oh, the user hasn't provide any solutions yet!: 啊哦，此用戶尚未撰寫解題解......
+Recent Solutions: 最近題解
+Most Upvoted Solutions: 最熱題解
+Oh, the user hasn't provide any discussions yet!: 啊哦，此用戶尚未參與討論......
+Resent Discussions: 最近討論
+Scoreboard: 成績表
+Scoreboard (Hidden): 成績表 (隱藏)
+setting_info_domain: 個人資訊
+Calendar View: 日曆視圖
+List View: 列表視圖
+Time Extension: 延期
+Claim Homework: 認領功課
+Please claim the assignment to see the problems.: 認領功課后方可查看題目。
+Login to Claim Homework: 登錄以認領功課
+No Permission to Claim Homework: 您沒有權限認領功課
+View Homework: 翻閲功課
+Claimed: 已認領
+Not Claimed: 未認領
+My Recent Submissions: 我最近的遞交記錄
+The homework's deadline is due but in extension. You can still submit for this problem but your score will be penalized.: 功課已經截止，但處於延期時間内。您此時遞交的題目無法獲得全部分數。
+You cannot submit for this problem because the homework's deadline is due.: 功課已到達截止時間，您無法遞交了。
+End Date: 結束日期
+End Time: 結束時間
+Extension (days): 最長延期（日）
+Extension Score Penalty: 延期遞交扣分規則
+Edit Homework: 編輯功課
+This homework is not open and you cannot view problems.: 功課尚未開放，不能查看題目。
+Total Score: 總分
+Original Score: 原始得分
+View homework: 翻閲功課
+View homework scoreboard: 翻閲功課成績表
+View hidden homework submission status and scoreboard: 翻閲隱藏的功課遞交狀態和成績表
+Create homework: 創建功課
+Claim homework: 認領功課
+Edit any homework: 修改任意功課
+Edit own homework: 修改自己的功課
+Set user as Cheater: 设置用户为作弊者
+Set user as a memorial account: 将该账号设为纪念账号
+Can be Extended For: 可延期
+Open Since: 開始時間
+Hard Deadline: 最終截止時間
+Deadline: 截止時間
+There is no homework so far ╰(*°▽°*)╯: 目前沒有功課 ╰(*°▽°*)╯
+Homework scoreboard is not visible.: 目前無法查看功課成績表。
+This homework is not open.: 功課尚未開放遞交。
+You've already claimed this homework.: 您已認領該功課。
+You haven't claimed this homework yet.: 您還未認領該功課。
+Export All Code: 導出所有原始碼
+
+# OAuth 2.0
+home_developer: 開發者
+home_developer_app_create: 創建應用
+home_developer_app_edit: 編輯應用
+home_oauth_apps: 已授權的應用
+oauth_test: OAuth 2.0 測試
+oauth_test_callback: OAuth 回調
+Authorize: 授權
+Deny: 拒絕
+Authorize Application: 授權應用
+Authorize with NetEssX: 使用 NetEssX 授權登入
+"Authorized as:": 授權用戶：
+wants to access your account: 想要訪問你的帳戶
+"This application will be able to:": 此應用將能夠：
+My Applications: 我的應用
+Create Application: 創建應用
+Edit Application: 編輯應用
+Application: 應用
+Actions: 操作
+Name: 名稱
+Client ID: 客戶端 ID
+Client Secret: 客戶端金鑰
+Created: 創建時間
+Edit: 編輯
+Save Changes: 保存修改
+Delete Application: 刪除應用
+Are you sure you want to delete this application?: 確定要刪除此應用嗎？
+Reset Secret: 重設金鑰
+New Client Secret: 新客戶端金鑰
+Your application has been created. Please save the following credentials — they will not be shown again.: 應用已創建，請保存以下憑證——它們將不再顯示。
+Your client secret has been reset. Please save the new secret below — it will not be shown again.: 客戶端金鑰已重設，請保存下方的新金鑰——它將不再顯示。
+A short description of your application.: 對你應用的簡短描述。
+The URL of your application's homepage.: 你的應用主頁 URL。
+One URI per line. Used for OAuth authorization code redirects.: 每行一個 URI。用於 OAuth 授權碼回調跳轉。
+"Comma-separated. Available scopes:": 逗號分隔。可用權限域：
+"Space-separated. Available:": 空格分隔。可用權限域：
+From your OAuth App settings.: 從你的 OAuth 應用設定中獲取。
+From your OAuth App settings page.: 從你的 OAuth 應用設定頁面獲取。
+You have not created any applications yet.: 你還沒有創建任何應用。
+Authorized Applications: 已授權的應用
+Granted Scopes: 已授予的權限域
+Authorized At: 授權時間
+Revoke Access: 撤銷授權
+You have not authorized any applications.: 你還沒有授權任何應用。
+OAuth 2.0 Test: OAuth 2.0 測試
+OAuth Client Configuration: OAuth 客戶端配置
+Simulate a third-party application logging in with NetEssX via OAuth 2.0.: 模擬第三方應用通過 OAuth 2.0 使用 NetEssX 登入。
+Enter your OAuth App credentials below.: 在下方輸入你的 OAuth 應用憑證。
+Click "Authorize" to go to the authorization page.: 點擊「授權」跳轉到授權頁面。
+After authorizing, you will see the callback result with the access token and API response.: 授權後你將看到回調結果，包含訪問令牌和 API 響應。
+"Important:": 重要：
+"Your OAuth App must have this exact redirect URI registered:": 你的 OAuth 應用必須註冊以下精確的回調 URI：
+"Note:": 注意：
+"Make sure your app has the following redirect URI registered:": 確保你的應用已註冊以下回調 URI：
+"Step 1: Authorize": "步驟 1：授權"
+OAuth 2.0 Flow Result: OAuth 2.0 流程結果
+"Error:": 錯誤：
+Field: 欄位
+Value: 值
+"Step 1: Token Exchange — Success": "步驟 1：令牌交換 — 成功"
+The authorization code was successfully exchanged for an access token.: 授權碼已成功交換為訪問令牌。
+"Step 2: API Call — User Info": "步驟 2：API 調用 — 用戶信息"
+"The access token was used to call": 該訪問令牌被用於調用
+Scope: 權限域
+Scope Verification: 權限驗證
+Requested: 已請求
+Granted: 已授予
+Data Available: 可用資料
+Raw API Response: 原始 API 響應
+Not available: 不可用
+Test Again: 再次測試
+Authorized Apps: 已授權的應用
+OAuth Test: OAuth 測試
+My Apps: 我的應用
+View your profile information (username, avatar): 查看你的個人信息（用戶名、頭像）
+View your email address: 查看你的電子郵箱
+View your user ID: 查看你的用戶 ID
+This page lets you test the OAuth 2.0 Authorization Code flow step by step.: 此頁面幫助你逐步測試 OAuth 2.0 授權碼流程。
+State Validation: State 驗證
+"The <code>state</code> parameter is used by the client (your app) to prevent CSRF attacks. The server echoes it back unchanged in the redirect.": "<code>state</code> 參數用於客戶端（你的應用）防止 CSRF 攻擊。伺服器會將其原樣傳回重定向 URL。"
+Received state: 收到的 state
+State matches: State 匹配
+the value matches what was sent. CSRF check passed.: 值與發送時一致，CSRF 檢查通過。
+State mismatch: State 不匹配
+the value differs from what was sent. This would indicate a CSRF attack.: 值與發送時不一致，這可能表明存在 CSRF 攻擊。
+State validation could not be performed (expected value not found in session). This can happen after re-login.: 無法執行 State 驗證（session 中未找到預期值），這通常發生在重新登錄之後。
+home_main: 主页
+
+# Landing page
+An open-source innovation collective — building secure, practical, and fun software for the global developer community.: 一個開源創新集體——為全球開發者社群打造安全、實用、有趣的軟體。
+Get Started: 開始使用
+What is NetEssX?: 什麼是 NetEssX？
+Founded in 2026 by tech geeks and open-source enthusiasts. We believe technology can change the world — and open-source is the best way to make it happen.: NetEssX 成立於 2026 年，由一群技術極客和開源愛好者創立。我們相信技術可以改變世界，而開源是實現這一目標的最佳途徑。
+Fully Open Source: 完全開源
+Every project is publicly available on GitHub, welcoming contributions from all.: 每個專案都在 GitHub 上公開，歡迎所有人貢獻程式碼。
+Community Driven: 社群驅動
+Built with and for the community — your feedback shapes our direction.: 與社群共建，為社群而生——你的回饋指引我們的方向。
+Continuous Innovation: 持續創新
+We constantly explore new technologies and push the boundaries of what is possible.: 我們不斷探索新技術，突破可能的邊界。
+Our Projects: 我們的專案
+From security to education to gaming — exploring what open-source can achieve.: 從安全到教育再到遊戲——探索開源的可能性。
+A lightweight, high-security CAPTCHA solution. Supports multiple verification methods with extensive customization options. Easy to integrate into any website or app.: 一個輕量級、高安全性的人機驗證解決方案。支援多種驗證方式，可高度自訂，易於整合到任何網站或應用。
+A full-featured online judge platform. Supports multiple languages, real-time evaluation, and leaderboards for algorithm training and competitive programming.: 功能完備的線上評測平臺。支援多語言提交、即時評測和排行榜，適用於演算法訓練和程式設計競賽。
+Bring Among Us into the real world via mobile devices. Real-time GPS-based gameplay perfect for parties, team building, and social events.: 透過行動裝置將 Among Us 帶入現實世界。基於即時 GPS 的互動玩法，適合聚會、團建和社交活動。
+A complete OneBot v11/v12 chatbot framework. Highly extensible and easy to get started — the next-gen bot framework for everyone.: 完整的 OneBot v11/v12 聊天機器人框架。高度可擴充，易於上手——新一代的機器人框架，人人可用。
+One Account for All NetEssX Services: 一個帳號暢享所有 NetEssX 服務
+Your NetEssX account is your universal key. Use one set of credentials across every service — the AKIOI online judge, xCaptcha dashboards, and more. No repeated registrations, no fragmented identities.: 你的 NetEssX 帳號是萬能鑰匙。使用同一組憑證存取所有服務——AKIOI 線上評測系統、xCaptcha 管理面板等。無需重複註冊，身份統一管理。
+Single Sign-On: 單一登入
+Log in once, access everything.: 一次登入，存取所有服務。
+Centralized Profile: 集中管理
+Manage your identity in one place.: 在一個地方管理你的身份資訊。
+Unified Experience: 統一體驗
+Seamless navigation across all platforms.: 跨平臺無縫切換。
+OAuth 2.0 Ready: 支援 OAuth 2.0
+Secure authorization for third-party apps.: 為第三方應用提供安全的授權支援。
+Join Our Open-Source Journey: 加入我們的開源之旅
+Whether you are an experienced developer or just starting out, we welcome you. Learn new technologies, contribute to exciting projects, and connect with like-minded people.: 無論你是經驗豐富的開發者還是剛入門，我們都歡迎你。學習新技術，參與有趣的專案，結交志同道合的朋友。
+Create Your Account: 建立帳號
+Visit our main site: 访问我们的主站

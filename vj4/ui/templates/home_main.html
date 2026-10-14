@@ -1,0 +1,25 @@
+{% extends "layout/basic.html" %}
+{% block content %}
+<div class="row">
+  <div class="medium-12 columns">
+    <div class="section">
+      <div class="section__header">
+        <h1 class="section__title">{{ _('Welcome') }}</h1>
+      </div>
+      <div class="section__body">
+        <p>{{ _('Welcome to NetEssX User Management System') }}</p>
+        {% if handler.has_priv(vj4.model.builtin.PRIV_USER_PROFILE) %}
+          <p>{{ _('Hello') }}, {{ handler.user['uname'] }}!</p>
+          <ul>
+            <li><a href="{{ reverse_url('user_detail', uid=handler.user['_id']) }}">{{ _('My Profile') }}</a></li>
+            <li><a href="{{ reverse_url('home_messages') }}">{{ _('My Messages') }}</a></li>
+            {% if handler.has_priv(vj4.model.builtin.PRIV_ADMIN) %}
+            <li><a href="{{ reverse_url('admin_dashboard') }}">{{ _('Admin Dashboard') }}</a></li>
+            {% endif %}
+          </ul>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% macro render_inline(
+  udoc,
+  dudoc={},
+  avatar=true,
+  badge=true,
+  modbadge=true
+) %}
+<span class="user-profile-link">
+{% if avatar %}
+  <img class="small user-profile-avatar v-center" src="{% if udoc['gravatar'] %} {{ udoc['gravatar'] }} {% else %} {{ vj4.util.options.default_avatar }} {% endif %}" width="20" height="20">
+{% endif %}
+  <a class="user-profile-name{% if udoc['cheater'] %} cheater {% endif %}" href="{{ reverse_url('user_detail', uid=udoc['_id']|default(0)) }}">
+    {{ udoc['uname'] }}
+  </a>
+  {% if udoc['cheater'] %}
+    <a class="user-profile-badge v-center cheater_bg">{{ _('Cheater') }}</a>
+  {% endif %}
+{% if badge and udoc['tags'] %}
+  {% for tag in udoc['tags'] %}
+    <span class="user-profile-badge v-center badge--mod" title="{{ tag }}">{{ tag }}</span>
+  {% endfor %}
+{% endif %}
+</span>
+{% endmacro %}

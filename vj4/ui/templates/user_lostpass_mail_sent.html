@@ -1,0 +1,15 @@
+{% extends "layout/immersive.html" %}
+{% block content %}
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <span class="icon icon-mail icon-mail"></span>
+    <h1>{{ _('Check Your Email') }}</h1>
+    <p>{{ _('Password reset mail has been sent to your email.') }}</p>
+    <p style="font-size:.85em;color:#999">{{ _('Please check your inbox and follow the instructions to reset your password.') }}</p>
+    <div class="links" style="margin-top:16px">
+      <a href="{{ reverse_url('user_login') }}">{{ _('Back to Sign In') }}</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

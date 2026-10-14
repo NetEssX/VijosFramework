@@ -1,0 +1,84 @@
+{% import "components/home.html" as home with context %}
+{% extends "layout/basic.html" %}
+{% block content %}
+<div class="row">
+  <div class="medium-9 columns">
+    <div class="section">
+      <div class="profile-header user-profile-bg--{{ udoc.get('background_img', 1) }}">
+        <div class="profile-header__content">
+          <div class="media">
+            <div class="media__left">
+              <img src="{{ udoc['gravatar']|gravatar_url }}" width="120" height="120" class="large user-profile-avatar">
+            </div>
+            <div class="media__body profile-header__main">
+              <h1>
+                <span class="{% if udoc['cheater'] %} cheater {% endif %}">
+                  {{ udoc['uname'] }}
+                </span>
+                <small>({{ _('UID') }}: {{ udoc['_id'] }})</small>
+                {% if udoc['cheater'] %}
+                  <small><a class="user-profile-badge v-center cheater_bg">{{ _('Cheater') }}</a></small>
+                {% endif %}
+              </h1>
+              <p>
+                {{ _('Registered at') }} {{ datetime_span(udoc['regat']) }},
+                {{ _('last login at') }} {{ datetime_span(udoc['loginat']) }},
+              {% if sdoc %}
+                {{ _('last active at') }} {{ datetime_span(sdoc['update_at']) }}.
+              {% else %}
+                {{ _('currently offline') }}.
+              {% endif %}
+              </p>
+              <div class="profile-header__contact-bar">
+              {% if is_self_profile %}
+                <a class="profile-header__contact-item" href="{{ reverse_url('home_account') }}#setting_info" data-tooltip="{{ _('Edit Profile') }}">
+                  <span class="icon icon-edit"></span>
+                </a>
+              {% endif %}
+                <a class="profile-header__contact-item" href="{{ reverse_url('home_messages') }}" data-tooltip="{{ _('Send Message') }}">
+                  <span class="icon icon-comment--multiple"></span>
+                </a>
+              {% if handler.has_priv(vj4.model.builtin.PRIV_USER_SET_CHEAT) %}
+                <a class="profile-header__contact-item" href="{{ reverse_url('user_set_cheat', uid=udoc['_id']) }}" data-tooltip="{{ _('Set user as Cheater') }}">
+                  <span class="icon icon-block"></span>
+                </a>
+              {% endif %}
+              {% if handler.has_priv(vj4.model.builtin.PRIV_USER_SET_MEMORIAL_ACCOUNT) %}
+                <a class="profile-header__contact-item" href="{{ reverse_url('user_set_memorial_account', uid=udoc['_id']) }}" data-tooltip="{{ _('Set user as a memorial account') }}">
+                  <span class="icon icon-schedule"></span>
+                </a>
+              {% endif %}
+              {% if udoc['mail'] %}
+                <span class="profile-header__contact-item" data-tooltip="{{ udoc['mail'] }}">
+                  <span class="icon icon-mail"></span>
+                </span>
+              {% endif %}
+              {% if udoc['tags'] %}
+                {% for tag in udoc['tags'] %}
+                  <span class="profile-header__contact-item user-profile-badge badge--mod" data-tooltip="{{ tag }}">{{ tag }}</span>
+                {% endfor %}
+              {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="medium-3 columns">
+  {% if is_self_profile %}
+    {{ home.render_sidebar() }}
+  {% endif %}
+  {% if udoc['commemorate'] %}
+  <div class="section side">
+    <div class="section__header">
+      <h1 class="section__title">{{ _("AFOed") }}</h1>
+    </div>
+    <div class="section__body typo">
+      {{ _("Please allow us to bid a final farewell here to commemorate the memories and footprints left in NetEssX") }}
+    </div>
+  </div>
+  {% endif %}
+  </div>
+</div>
+{% endblock %}

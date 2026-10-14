@@ -1,0 +1,5 @@
+recursive-include vj4/ui/templates *.html
+recursive-include vj4/ui/static *
+recursive-include vj4/locale *.yaml
+recursive-include vj4/constant *.py
+recursive-include vj4/.uibuild *

@@ -1,0 +1,21 @@
+{% extends "layout/simple.html" %}
+{% block body %}
+<div class="main">
+  <div class="section">
+    <div class="section__header">
+      <h1 class="section__title">Minimal Site</h1>
+    </div>
+    <div class="section__body typo">
+      <p>This page is served with <strong>no MongoDB</strong> and
+         <strong>no RabbitMQ</strong> — the framework runs as a stateless site.</p>
+      <ul>
+        <li>request path: <code>{{ handler.url }}</code></li>
+        <li>format_size filter: {{ 1048576|format_size }}</li>
+        <li>nl2br filter: {{ "first line\nsecond line"|nl2br }}</li>
+        <li>rows: {% for row in rows %}{{ row }}{% if not loop.last %}, {% endif %}{% endfor %}</li>
+      </ul>
+      <p><a href="{{ static_url('vj4.css') }}">framework stylesheet</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
