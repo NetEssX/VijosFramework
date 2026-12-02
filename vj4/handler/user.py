@@ -1,4 +1,5 @@
 from vj4 import app
+from vj4 import db
 from vj4 import error
 from vj4.model import builtin
 from vj4.model import token
@@ -37,11 +38,15 @@ class UserDetailHandler(base.Handler):
   @base.route_argument
   @base.sanitize
   async def get(self, *, uid: int):
+    if not db.is_initialized() and uid not in (builtin.UID_SYSTEM, builtin.UID_GUEST):
+      # Builtin users are available without a database; any other uid needs one.
+      raise error.UserNotFoundError(uid)
     is_self_profile = self.has_priv(builtin.PRIV_USER_PROFILE) and self.user['_id'] == uid
     udoc = await user.get_by_uid(uid)
     if not udoc:
       raise error.UserNotFoundError(uid)
-    sdoc = await token.get_most_recent_session_by_uid(udoc['_id'])
+    sdoc = (await token.get_most_recent_session_by_uid(udoc['_id'])
+            if db.is_initialized() else None)
 
     self.render('user_detail.html', is_self_profile=is_self_profile,
                 udoc=udoc, sdoc=sdoc)

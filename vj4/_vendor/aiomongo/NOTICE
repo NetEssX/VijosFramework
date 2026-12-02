@@ -1,0 +1,6 @@
+aiomongo 0.1.1
+Copyright the aiomongo authors.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Vendored from https://github.com/iceboy233/aiomongo
+commit 738df6e91cc050b7b69fda7df8d601399bb8bd09

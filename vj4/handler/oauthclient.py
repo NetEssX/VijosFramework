@@ -12,6 +12,7 @@ Routes:
 """
 import asyncio
 import datetime
+import hmac
 import logging
 import secrets
 from urllib import parse
@@ -105,9 +106,15 @@ class OAuthCallbackHandler(base.Handler):
     if not code:
       raise error.ValidationError('code')
 
+    # The state is the only CSRF protection on the callback. It must be present
+    # in the session and match exactly; accepting a missing session state would
+    # let an attacker log a victim into the attacker's account (login CSRF).
+    state = self.request.query.get('state', '')
     saved_state = self.session.get('oauth_state')
-    if saved_state and self.request.query.get('state') != saved_state:
-      _logger.warning('OAuth state mismatch')
+    if (not saved_state or not state
+        or not hmac.compare_digest(str(state).encode('utf-8'),
+                                   str(saved_state).encode('utf-8'))):
+      _logger.warning('OAuth state mismatch or missing')
       raise error.ValidationError('state')
     binding = bool(self.session.get('oauth_bind'))
     await self.update_session(oauth_state='', oauth_bind=False)
@@ -159,11 +166,21 @@ class OAuthCallbackHandler(base.Handler):
           gravatar=user_data.get('gravatar') or options.default_avatar,
           regip=self.remote_ip)
     except error.UserAlreadyExistError:
+      # A concurrent first login may have just created this identity; reuse it.
+      udoc = await user.get_by_oauth_uid(oauth_uid)
+      if udoc:
+        return udoc['_id']
       udoc = await user.get_by_uname(user_data.get('uname', ''))
       if not udoc:
         raise
-      if not udoc.get('oauth_uid'):
-        await user.set_by_uid(udoc['_id'], oauth_uid=oauth_uid)
+      existing_oauth_uid = udoc.get('oauth_uid')
+      if existing_oauth_uid:
+        # Never sign in to an account that is already linked to a different
+        # OAuth identity: that would be account takeover via a uname collision.
+        if existing_oauth_uid != oauth_uid:
+          raise error.UserAlreadyExistError(udoc.get('uname', ''))
+        return udoc['_id']
+      await user.set_by_uid(udoc['_id'], oauth_uid=oauth_uid)
       return udoc['_id']
 
   async def _exchange_code(self, code):
@@ -176,18 +193,29 @@ class OAuthCallbackHandler(base.Handler):
       'client_secret': options.oauth_client_secret,
     }
     async with aiohttp.ClientSession() as session:
-      async with session.post(url, data=data) as resp:
+      async with session.post(url, data=data,
+                              headers={'Accept': 'application/json'}) as resp:
+        if resp.status != 200:
+          _logger.error('OAuth token exchange failed with HTTP %s: %s',
+                        resp.status, await resp.text())
+          return {}
         try:
           return await resp.json()
         except Exception:
+          _logger.exception('OAuth token endpoint returned invalid JSON')
           return {}
 
   async def _fetch_user_info(self, access_token):
     url = options.oauth_auth_base.rstrip('/') + '/api/user/me'
-    headers = {'Authorization': 'Bearer ' + access_token}
+    headers = {'Authorization': 'Bearer ' + access_token,
+               'Accept': 'application/json'}
     async with aiohttp.ClientSession() as session:
       async with session.get(url, headers=headers) as resp:
         if resp.status != 200:
           _logger.error('Failed to fetch user info: %s', await resp.text())
           return {}
-        return await resp.json()
+        try:
+          return await resp.json()
+        except Exception:
+          _logger.exception('OAuth user endpoint returned invalid JSON')
+          return {}

@@ -42,8 +42,9 @@ def get_footer_extra_htmls():
   if options.footer_htmls:
     return [html for html in options.footer_htmls.splitlines() if html.strip()]
   site_url = (options.site_url or options.url_prefix).rstrip('/')
-  return [f'© 2026 <a target=”_blank“ href="{site_url}">{options.site_name}</a>',
-          "Powered by <a target='_blank' href='https://github.com/NetEssX'>NetEssX</a>"]
+  return [f'© 2026 <a target="_blank" rel="noopener" href="{site_url}">{options.site_name}</a>',
+          'Powered by <a target="_blank" rel="noopener" '
+          'href="https://github.com/NetEssX">NetEssX</a>']
 
 # Users.
 UID_SYSTEM = 0

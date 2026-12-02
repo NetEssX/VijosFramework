@@ -29,15 +29,32 @@ async def ensure_all_indexes(*extra_modules):
       await module.ensure_indexes()
 
 
+def _get_peername(request):
+  """The transport peer address, or None when there is no transport."""
+  transport = request.transport
+  if transport is None:
+    return None
+  peername = transport.get_extra_info('peername')
+  if not peername:
+    return None
+  return peername[0]
+
+
 def get_remote_ip(request):
+  """Return the client address.
+
+  When ``ip_header`` is configured, the first address in that header wins (the
+  usual convention for a reverse proxy that appends the client address). A
+  missing or empty header falls back to the transport peer address instead of
+  returning None, so rate limiting and blacklists still see a usable identity.
+  """
   if options.ip_header:
     addrinfo = request.headers.get(options.ip_header)
-    if not addrinfo: return addrinfo;
-    if ", " in addrinfo:
-      addrinfo = addrinfo.split(", ")[0] 
-    return addrinfo
-  else:
-    return request.transport.get_extra_info('peername')[0]
+    if addrinfo:
+      addrinfo = addrinfo.split(',')[0].strip()
+      if addrinfo:
+        return addrinfo
+  return _get_peername(request)
 
 
 if __name__ == '__main__':

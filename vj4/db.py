@@ -1,4 +1,4 @@
-import aiomongo
+from vj4._vendor import aiomongo
 import functools
 import yarl
 

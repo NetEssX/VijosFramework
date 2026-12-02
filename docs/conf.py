@@ -1,4 +1,4 @@
-"""Sphinx configuration for the vj4 framework documentation.
+"""Sphinx configuration for the VijosFramework documentation.
 
 Build with::
 
@@ -14,11 +14,11 @@ import sys
 
 sys.path.insert(0, os.path.abspath('..'))
 
-project = 'vj4'
+project = 'VijosFramework'
 copyright = '2026, NetEssX'
 author = 'NetEssX'
-release = '4.0'
-version = '4.0'
+release = '4.0.3'
+version = '4.0.3'
 
 extensions = [
     'sphinx.ext.autodoc',
@@ -58,7 +58,7 @@ html_theme_options = {
     'navigation_with_keys': True,
 }
 html_static_path = []
-html_title = 'vj4 framework'
+html_title = 'VijosFramework'
 
-# The framework module names are meaningful on their own (vj4.app, vj4.db, ...).
+# The framework module names are meaningful on their own (vj4.app, vj4.db, ...);
 add_module_names = False

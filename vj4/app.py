@@ -128,6 +128,16 @@ FRAMEWORK_HANDLER_MODULES = ('admin', 'home', 'i18n', 'misc', 'oauthclient', 'us
 FRAMEWORK_STATIC_DIR = path.join(path.dirname(__file__), '.uibuild')
 
 
+def _resolve_models(models):
+  """Accept dotted module paths (documented API) as well as module objects."""
+  resolved = []
+  for model in models:
+    if isinstance(model, str):
+      model = importlib.import_module(model)
+    resolved.append(model)
+  return resolved
+
+
 class SentryMiddleware(aiohttp_sentry.SentryMiddleware): # For getting a correct client IP
   async def get_extra_data(self, request):
     return {
@@ -205,7 +215,7 @@ class Application(web.Application):
     plugin_template_dirs = []
     plugin_static_dirs = []
     plugin_locale_dirs = []
-    model_modules = list(models)
+    model_modules = _resolve_models(models)
     for plugin in plugins:
       name = getattr(plugin, 'NAME', None)
       if name:

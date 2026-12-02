@@ -14,8 +14,6 @@ httpagentparser
 geoip2
 GitPython
 PyYAML
-# Async MongoDB driver. Not on PyPI; install from the fork below.
-git+https://github.com/iceboy233/aiomongo
 yarl
 aiohttp-sentry
 bleach==4.1.0

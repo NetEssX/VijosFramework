@@ -16,6 +16,24 @@ def _get_id(id_binary):
   return hashlib.sha256(id_binary).digest()
 
 
+def _decode_id(token_id):
+  """Decode a cookie token ID.
+
+  Returns None for anything that is not the 64-character hex encoding of a
+  32-byte ID. A malformed cookie must be treated as "no session", not as a
+  500: the value is fully client controlled.
+  """
+  if not isinstance(token_id, str) or len(token_id) != 64:
+    return None
+  try:
+    id_binary = binascii.unhexlify(token_id)
+  except (binascii.Error, ValueError):
+    return None
+  if len(id_binary) != 32:
+    return None
+  return id_binary
+
+
 @argmethod.wrap
 async def add(token_type: int, expire_seconds: int, **kwargs):
   """Add a token.
@@ -52,7 +70,9 @@ async def get(token_id: str, token_type: int):
   Returns:
     The token document, or None.
   """
-  id_binary = binascii.unhexlify(token_id)
+  id_binary = _decode_id(token_id)
+  if id_binary is None:
+    return None
   coll = db.coll('token')
   doc = await coll.find_one({'_id': _get_id(id_binary), 'token_type': token_type})
   return doc
@@ -90,7 +110,9 @@ async def update(token_id: str, token_type: int, expire_seconds: int, **kwargs):
   Returns:
     The token document, or None.
   """
-  id_binary = binascii.unhexlify(token_id)
+  id_binary = _decode_id(token_id)
+  if id_binary is None:
+    return None
   coll = db.coll('token')
   assert 'token_type' not in kwargs
   now = datetime.datetime.utcnow()
@@ -114,7 +136,10 @@ async def delete(token_id: str, token_type: int):
   Returns:
     True if deleted, or False.
   """
-  return await delete_by_hashed_id(_get_id(binascii.unhexlify(token_id)), token_type)
+  id_binary = _decode_id(token_id)
+  if id_binary is None:
+    return False
+  return await delete_by_hashed_id(_get_id(id_binary), token_type)
 
 
 @argmethod.wrap

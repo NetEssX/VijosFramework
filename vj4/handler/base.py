@@ -94,6 +94,11 @@ class HandlerBase(setting.SettingMixin):
     Returns:
       The session document.
     """
+    if not db.is_initialized():
+      # There is no store for sessions when the database is disabled. Treat the
+      # request as a stateless guest instead of raising RuntimeError from the
+      # token model.
+      return {}
     (sid, save), session = map(self.request.cookies.get, ['sid', 'save']), None
     if not sid:
       save = new_saved
@@ -128,6 +133,9 @@ class HandlerBase(setting.SettingMixin):
     return session or {}
 
   async def delete_session(self):
+    if not db.is_initialized():
+      self.clear_cookies('sid', 'save')
+      return
     sid, save = map(self.request.cookies.get, ['sid', 'save'])
     if sid:
       if save:
@@ -158,7 +166,14 @@ class HandlerBase(setting.SettingMixin):
       return ''
 
   def build_path(self, *args):
-    return [(options.site_name, self.reverse_url('home_main')), *args]
+    # A standalone site may disable the framework handlers, so `home_main` is
+    # not guaranteed to exist. Fall back to the site root instead of failing
+    # every render with KeyError.
+    try:
+      home_url = self.reverse_url('home_main')
+    except KeyError:
+      home_url = '/'
+    return [(options.site_name, home_url), *args]
 
   def reverse_url(self, name, **kwargs):
     return _reverse_url(name, **kwargs)
@@ -182,9 +197,9 @@ class HandlerBase(setting.SettingMixin):
 
   def render_title(self, page_title=None):
     if not page_title:
-      page_title = self.translate(self.TITLE)
-    page_title += ' - ' + options.site_name
-    return page_title
+      page_title = self.translate(self.TITLE or self.NAME or '')
+    page_title = str(page_title)
+    return page_title + ' - ' + options.site_name
 
   async def send_mail(self, mail, title, template_name, **kwargs):
     content = self.render_html(template_name, url_prefix=options.url_prefix, **kwargs)
@@ -330,12 +345,12 @@ class Connection(sockjs.Session, HandlerBase):
     super(Connection, self).send(json.encode(kwargs))
 
 
-@functools.lru_cache()
+@functools.lru_cache(maxsize=4096)
 def _get_csrf_token(session_id_binary):
   return hmac.new(b'csrf_token', session_id_binary, 'sha256').hexdigest()
 
 
-@functools.lru_cache()
+@functools.lru_cache(maxsize=4096)
 def _reverse_url(name, **kwargs):
   kwargs = {key: str(value) for key, value in kwargs.items()}
   if kwargs:
@@ -344,8 +359,9 @@ def _reverse_url(name, **kwargs):
     return str(app.get_application().router[name].url_for())
 
 
-@functools.lru_cache()
 def _datetime_span(dt, relative=True, format='%Y-%m-%d %H:%M:%S', timezone=pytz.utc):
+  # Not cached: listing pages render a distinct timestamp per row, so an
+  # unbounded cache here grows with the amount of content served.
   if not dt.tzinfo:
     dt = dt.replace(tzinfo=pytz.utc)
   return markupsafe.Markup(
@@ -355,7 +371,6 @@ def _datetime_span(dt, relative=True, format='%Y-%m-%d %H:%M:%S', timezone=pytz.
           dt.astimezone(timezone).strftime(format)))
 
 
-@functools.lru_cache()
 def _datetime_stamp(dt):
   if not dt.tzinfo:
     dt = dt.replace(tzinfo=pytz.utc)
@@ -378,8 +393,12 @@ def require_priv(priv):
 def require_csrf_token(func):
   @functools.wraps(func)
   def wrapper(self, *args, **kwargs):
-    if self.csrf_token and self.csrf_token != kwargs.pop('csrf_token', ''):
-      raise error.CsrfTokenError()
+    expected = self.csrf_token
+    if expected:
+      provided = kwargs.pop('csrf_token', '')
+      if not hmac.compare_digest(expected.encode('utf-8'),
+                                 str(provided).encode('utf-8')):
+        raise error.CsrfTokenError()
     return func(self, *args, **kwargs)
 
   return wrapper
@@ -420,15 +439,40 @@ def limit_rate(op, period_secs, max_operations):
   return decorate
 
 
+def _parse_bool(value):
+  """Parse an HTML form/query boolean.
+
+  ``bool('false')`` is True, so a plain ``bool(value)`` would turn every
+  non-empty checkbox value into True. Accept the spellings browsers and HTML
+  forms actually send, and reject anything else.
+  """
+  if isinstance(value, bool):
+    return value
+  if isinstance(value, int) and value in (0, 1):
+    return bool(value)
+  if isinstance(value, str):
+    normalized = value.strip().lower()
+    if normalized in ('1', 'true', 'yes', 'on'):
+      return True
+    if normalized in ('0', 'false', 'no', 'off', ''):
+      return False
+  raise ValueError('not a boolean: {0!r}'.format(value))
+
+
 def sanitize(func):
   @functools.wraps(func)
   def wrapped(self, **kwargs):
     new_kwargs = {}
     for key, value in kwargs.items():
+      if key not in func.__annotations__:
+        # Unknown fields are dropped; the handler never sees them.
+        continue
+      annotation = func.__annotations__[key]
       try:
-        new_kwargs[key] = func.__annotations__[key](value)
-      except KeyError:
-        pass
+        if annotation is bool:
+          new_kwargs[key] = _parse_bool(value)
+        else:
+          new_kwargs[key] = annotation(value)
       except Exception:
         raise error.InvalidArgumentError(key)
     return func(self, **new_kwargs)

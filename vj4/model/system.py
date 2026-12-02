@@ -15,30 +15,34 @@ EXPECTED_DB_VERSION = 1
 async def set_bulletin(bulletin):
   coll = db.coll("system")
   doc = await coll.find_one_and_update(filter={'_id': 'bulletin'},
-                                       update={'$set': {'value': bulletin}})
+                                       update={'$set': {'value': bulletin}},
+                                       upsert=True,
+                                       return_document=ReturnDocument.AFTER)
   return doc['value']
 
 
 @argmethod.wrap
 async def get_bulletin():
   coll = db.coll("system")
-  doc = await coll.find_one({"_id":"bulletin"})
-  return doc['value']
+  doc = await coll.find_one({"_id": "bulletin"})
+  return doc['value'] if doc else ''
 
 
 @argmethod.wrap
 async def set_footer(footer):
   coll = db.coll("system")
   doc = await coll.find_one_and_update(filter={'_id': 'footer'},
-                                       update={'$set': {'value': footer}})
+                                       update={'$set': {'value': footer}},
+                                       upsert=True,
+                                       return_document=ReturnDocument.AFTER)
   return doc['value']
 
 
 @argmethod.wrap
 async def get_footer():
   coll = db.coll("system")
-  doc = await coll.find_one({"_id":"footer"})
-  return doc['value']
+  doc = await coll.find_one({"_id": "footer"})
+  return doc['value'] if doc else ''
 
 
 @argmethod.wrap
@@ -138,7 +142,10 @@ async def setup():
   coll = db.coll('system')
   fdoc = await coll.find_one({'_id': 'user_counter'})
   if fdoc:
-    # skip if not fresh install
+    # Existing database: repair a missing version marker left by installations
+    # that predate version tracking, then leave the data untouched.
+    if await coll.find_one({'_id': 'db_version'}) is None:
+      await set_db_version(EXPECTED_DB_VERSION)
     return
   await set_db_version(EXPECTED_DB_VERSION)
 

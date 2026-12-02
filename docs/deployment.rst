@@ -16,14 +16,14 @@
 .. code-block:: bash
 
    yarn build:production
-   python -m vj4.server --listen=unix:/var/run/vj4.sock --prefork=4
-   # 或使用包提供的入口
-   vj4-server --listen=http://0.0.0.0:8888
+   python -m vj4.server --listen=unix:/var/run/vjf.sock --prefork=4
+   # 或使用包提供的入口（发行版名为 vjf）
+   vjf-server --listen=http://0.0.0.0:8888
 
 建议前置 Nginx 反向代理。命令行参数与环境变量映射见 :doc:`application`。
 
 用框架建站时的启动方式见 :doc:`getting-started` 的 ``run.py`` 示例：应用自己调
-``create_app(...)`` 再 ``web.run_app`` ，此时 ``vj4-server`` 不是必需的。
+``create_app(...)`` 再 ``web.run_app`` ，此时 ``vjf-server`` 不是必需的。
 
 前端产物归谁构建
 ----------------
@@ -51,7 +51,19 @@
 
 ``setup.py`` 使用 ``find_packages(include=['vj4', 'vj4.*'])`` 与
 ``include_package_data=True`` ；``MANIFEST.in`` 递归收录模板、插件资源、翻译、生成的
-常量与前端产物。
+常量与前端产物。分发包名为 ``vjf``，导入包名仍为 ``vj4``。
+
+发布到 PyPI：
+
+.. code-block:: bash
+
+   python -m build
+   python -m twine check dist/*
+   python -m twine upload --repository testpypi dist/*   # 先演练
+   python -m twine upload dist/*                         # 正式
+
+上传需要 PyPI API token（``TWINE_USERNAME=__token__``）；同一版本号不能覆盖，
+每次修改请先提升 ``version``。
 
 要点：
 
@@ -66,7 +78,10 @@
 已知限制
 --------
 
-- ``aiomongo`` 未发布到 PyPI，依赖以 git URL 声明，第三方安装需要 git 访问权限。
+- ``aiomongo`` 0.1.1 以 Apache-2.0 许可 vendored 到 ``vj4/_vendor/aiomongo``；
+  安装时不再需要 git 或访问 GitHub。
+- 分发包名为 ``vjf``（完整名 ``VijosFramework``），Python 导入包名仍为 ``vj4``；
+  命令行入口为 ``vjf-server``，并保留 ``vj4-server`` 别名。
 - 框架内部仍有个别只在自身 webpack 配置里成立的 stylus 别名（指向 gulp 生成的
   iconfont 产物）。这就是外部工程应注入 ``common/globals.inc.styl`` （纯变量层）
   而不是完整 ``common.inc.styl`` 的原因。

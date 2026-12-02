@@ -63,7 +63,7 @@ class HomeMessagesHandler(base.OperationHandler):
     mdoc, reply = await message.add_reply(message_id, self.user['_id'], content,
                                           participant_uid=self.user['_id'])
     if not mdoc:
-      return error.MessageNotFoundError(message_id)
+      raise error.MessageNotFoundError(message_id)
     if mdoc['sender_uid'] != mdoc['sendee_uid']:
       if mdoc['sender_uid'] == self.user['_id']:
         other_uid = mdoc['sendee_uid']
